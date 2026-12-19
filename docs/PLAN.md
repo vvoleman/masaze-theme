@@ -6,12 +6,10 @@ Cíl: FSE bloková šablona podle `docs/DESIGN.md`, homepage plně upravitelná 
 
 Vojtěch chce mít telefon, e-mail, adresu, otevírací dobu apod. upravitelné v administraci a ideálně propsané i do WooCommerce.
 
-- Stránka **Vzhled → Údaje salonu** (capability `manage_options`), Settings API, jedna option `annalou_site` (pole), `register_setting` se `sanitize_callback` a `show_in_rest` se schématem.
-- Pole: název/provozovatel, IČO, telefon, e-mail, ulice, PSČ, město, patro/poznámka k cestě, otevírací doba (řádky „den(y) – čas“, + poznámka „Objednávejte se ideálně týden předem“), URL rezervací, Facebook, Instagram, odkaz na mapu.
-- Jediný přístupový bod v PHP: `AnnaLou\Theme\SiteInfo::get( 'phone' )` s výchozími hodnotami z dnešního webu.
-- **Block Bindings API**: zdroj `annalou/site-info` (`register_block_bindings_source`), aby šlo v šablonách i v editoru navázat core odstavce/tlačítka/nadpisy na údaje (`{"source":"annalou/site-info","args":{"key":"phone"}}`). Tlačítko „Zavolat“ → `tel:` odkaz.
-- Dynamické bloky tam, kde binding nestačí: `annalou/opening-hours`, `annalou/contact-card` (kontaktní blok v patičce), `annalou/topbar`.
-- **WooCommerce**: při uložení (pokud je Woo aktivní) synchronizovat adresu obchodu (`woocommerce_store_address`, `_city`, `_postcode`, země CZ) a do patičky e-mailů (`woocommerce_email_footer_text` filtr) dát telefon/e-mail/adresu. Plugin poukazů si údaje vezme přes filtr `annalou_vouchers/site_info` – šablona ho naplní (plugin zůstane samostatný a funguje i bez šablony).
+Hotovo v samostatném base pluginu [masaze-core](https://github.com/vvoleman/masaze-core) (`annalou-core`), ne v šabloně: údaje firmy jsou podle pravidel WordPressu „plugin territory“, nesmí zmizet při změně šablony a plugin poukazů nemá záviset na šabloně.
+
+- **Nastavení → Údaje salonu**, option `annalou_site`, Block Bindings zdroj `annalou/site-info`, bloky `annalou/topbar`, `annalou/opening-hours`, `annalou/contact-card`, propojení s WooCommerce a filtr `annalou_vouchers/site_info`.
+- Šablona v PHP na pluginu nezávisí: v patternech a šablonách jen používá jeho bloky a vazby (`{"source":"annalou/site-info","args":{"key":"phone"}}`). Bez pluginu se bloky nevykreslí a navázaná tlačítka mají statický text a odkaz z patternu.
 
 ## 2. Základ šablony
 
