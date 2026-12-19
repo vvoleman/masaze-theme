@@ -28,8 +28,13 @@ if ( is_home() ) {
 		$annalou_items[] = array( get_the_title( $annalou_ancestor ), (string) get_permalink( $annalou_ancestor ) );
 	}
 	$annalou_current = get_the_title( $annalou_post_id );
+} elseif ( function_exists( 'is_shop' ) && is_shop() ) {
+	$annalou_current = get_the_title( wc_get_page_id( 'shop' ) );
 } elseif ( is_archive() ) {
-	$annalou_current = wp_strip_all_tags( get_the_archive_title() );
+	if ( is_tax( array( 'product_cat', 'product_tag' ) ) && wc_get_page_id( 'shop' ) > 0 ) {
+		$annalou_items[] = array( get_the_title( wc_get_page_id( 'shop' ) ), (string) get_permalink( wc_get_page_id( 'shop' ) ) );
+	}
+	$annalou_current = is_category() || is_tag() || is_tax() ? single_term_title( '', false ) : wp_strip_all_tags( get_the_archive_title() );
 } elseif ( is_search() ) {
 	$annalou_current = __( 'Vyhledávání', 'annalou' );
 } else {

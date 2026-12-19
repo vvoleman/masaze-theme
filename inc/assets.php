@@ -92,18 +92,15 @@ add_filter(
 );
 
 // Nadpis záhlaví podstránky: poslední slovo tučně („Kurzy **masáže**“), jako v návrhu.
-add_filter(
-	'render_block_core/post-title',
-	static function ( string $content, array $block ): string {
-		$class = $block['attrs']['className'] ?? '';
-		if ( ! is_string( $class ) || ! str_contains( $class, 'annalou-title-accent' ) || str_contains( $content, '<strong' ) ) {
-			return $content;
-		}
-		return (string) preg_replace( '/(\s|>)([^\s<>]+)(<\/(?:a|h[1-6])>)/u', '$1<strong>$2</strong>$3', $content, 1 );
-	},
-	10,
-	2
-);
+$annalou_title_accent = static function ( string $content, array $block ): string {
+	$class = $block['attrs']['className'] ?? '';
+	if ( ! is_string( $class ) || ! str_contains( $class, 'annalou-title-accent' ) || str_contains( $content, '<strong' ) ) {
+		return $content;
+	}
+	return (string) preg_replace( '/(\s|>)([^\s<>]+)(<\/(?:a|h[1-6])>)/u', '$1<strong>$2</strong>$3', $content, 1 );
+};
+add_filter( 'render_block_core/post-title', $annalou_title_accent, 10, 2 );
+add_filter( 'render_block_core/query-title', $annalou_title_accent, 10, 2 );
 
 // Woo do hlavičky sám vkládá ikonu účtu; e-shop je bez zákaznických účtů.
 add_filter(

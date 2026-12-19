@@ -1240,43 +1240,155 @@ h4 b {
 	gap: 28px;
 }
 
-.annalou-related .wc-block-product {
-	margin: 0;
-}
-
 .annalou-related .wc-block-product > * {
 	margin: 0 0 10px !important;
 }
 
-.annalou-related__image {
+/* Karta produktu (obchod, související) ------------------------------------ */
+
+.annalou-card-image {
+	position: relative;
+	overflow: hidden;
+	border-radius: var(--wp--custom--radius-button);
 	background: var(--wp--preset--color--pink-pale);
 }
 
-.annalou-related__image img[src*="woocommerce-placeholder"] {
+.annalou-card-image img[src*="woocommerce-placeholder"] {
 	opacity: 0;
 }
 
-.annalou-related__title {
-	font-size: 18px;
+.annalou-card-badge {
+	position: absolute;
+	z-index: 1;
+	top: 14px;
+	left: 14px;
+	padding: 3px 10px;
+	border-radius: 4px;
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+	font-size: 13px;
+	font-weight: 600;
+	line-height: 20px;
+}
+
+.annalou-card-category,
+.annalou-card-category a {
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+	text-decoration: none;
+	text-transform: uppercase;
+}
+
+.annalou-card-title {
+	font-size: 20px;
 	font-weight: 600;
 	letter-spacing: 0;
+	line-height: 28px;
+}
+
+.annalou-related .annalou-card-title {
+	font-size: 18px;
 	line-height: 26px;
 }
 
-.annalou-related__title a {
+.annalou-card-title a {
 	color: var(--wp--preset--color--dark);
 	text-decoration: none;
 }
 
-.annalou-related__title a:hover {
+.annalou-card-title a:hover {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-related__price,
-.annalou-related__price .amount {
+.annalou-card-price,
+.annalou-card-price .amount {
 	color: var(--wp--preset--color--primary);
 	font-weight: 600;
 	text-align: left;
+}
+
+.wp-block-button.annalou-card-button {
+	align-items: flex-start;
+	text-align: left;
+}
+
+.wp-block-button.annalou-card-button > .wp-block-button__link {
+	padding: 10px 26px;
+	border: 2px solid var(--wp--preset--color--primary);
+	background: transparent;
+	color: var(--wp--preset--color--primary);
+	font-size: 15px;
+	text-transform: none;
+}
+
+.wp-block-button.annalou-card-button > .wp-block-button__link:hover,
+.wp-block-button.annalou-card-button > .wp-block-button__link:focus-visible {
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+}
+
+/* Obchod ------------------------------------------------------------------- */
+
+.annalou-shop__toolbar {
+	gap: 16px;
+}
+
+.annalou-chips {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+}
+
+.annalou-chip {
+	padding: 9px 16px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 999px;
+	color: var(--wp--preset--color--dark);
+	font-size: 14px;
+	line-height: 20px;
+	text-decoration: none;
+}
+
+.annalou-chip:hover {
+	border-color: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--primary);
+}
+
+.annalou-chip[aria-current="page"] {
+	border-color: var(--wp--preset--color--primary);
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+}
+
+.annalou-shop__toolbar > .annalou-shop__sorting {
+	margin-left: auto;
+}
+
+.annalou-shop__sorting select {
+	height: 44px;
+	padding: 0 14px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 6px;
+	background: var(--wp--preset--color--white);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.annalou-shop__grid .wc-block-product-template {
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 48px 32px;
+}
+
+.annalou-shop__grid .wc-block-product,
+.annalou-shop__grid .wc-block-product > * {
+	margin: 0 0 12px !important;
+}
+
+.annalou-shop__grid .wc-block-product > .annalou-card-image {
+	margin-bottom: 14px !important;
 }
 
 @media (max-width: 781px) {
@@ -1304,5 +1416,501 @@ h4 b {
 	.annalou-related .wc-block-product-template {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
+	}
+}
+
+/* Košík, pokladna, potvrzení ------------------------------------------------ */
+
+.annalou-steps {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 12px 20px;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 14px;
+	font-weight: 500;
+}
+
+.annalou-steps__item {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+}
+
+.annalou-steps__item + .annalou-steps__item::before {
+	content: "";
+	width: 48px;
+	height: 1px;
+	margin-right: 10px;
+	background: var(--wp--preset--color--line);
+}
+
+.annalou-steps__number {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 28px;
+	height: 28px;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: 50%;
+	font-size: 13px;
+}
+
+.annalou-steps__item[aria-current="step"] {
+	color: var(--wp--preset--color--dark);
+	font-weight: 600;
+}
+
+.annalou-steps__item[aria-current="step"] .annalou-steps__number,
+.annalou-steps__item.is-done .annalou-steps__number {
+	border-color: var(--wp--preset--color--primary);
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+}
+
+.annalou-checkout-page__title {
+	margin: 36px 0 0;
+	font-size: 44px;
+	line-height: 52px;
+}
+
+.annalou-checkout-page .wc-block-components-sidebar-layout {
+	gap: 56px;
+	margin: 0;
+}
+
+.annalou-checkout-page .wc-block-components-main,
+.annalou-checkout-page .wc-block-components-sidebar {
+	box-sizing: border-box;
+	padding: 0;
+}
+
+/* Položky košíku */
+.annalou-cart table.wc-block-cart-items {
+	border-collapse: collapse;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.annalou-cart table.wc-block-cart-items .wc-block-cart-items__header {
+	border-bottom: 2px solid var(--wp--preset--color--dark);
+	color: var(--wp--preset--color--muted);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 12px;
+	font-weight: 600;
+	letter-spacing: 0.08em;
+}
+
+.annalou-cart table.wc-block-cart-items .wc-block-cart-items__header th {
+	padding: 0 0 14px;
+}
+
+.annalou-cart table.wc-block-cart-items .wc-block-cart-items__row {
+	border-top: 1px solid var(--wp--preset--color--line);
+}
+
+.annalou-cart table.wc-block-cart-items .wc-block-cart-items__row > td {
+	padding-top: 28px;
+	padding-bottom: 28px;
+	border: 0;
+}
+
+.annalou-cart .wc-block-cart-item__image img,
+.annalou-checkout-page .wc-block-components-order-summary-item__image img {
+	border-radius: var(--wp--custom--radius-button);
+	background: var(--wp--preset--color--pink-pale);
+}
+
+.annalou-checkout-page img[src*="woocommerce-placeholder"] {
+	opacity: 0;
+}
+
+.annalou-checkout-page .wc-block-cart-item__image a,
+.annalou-checkout-page .wc-block-components-order-summary-item__image {
+	display: block;
+	border-radius: var(--wp--custom--radius-button);
+	background: var(--wp--preset--color--pink-pale);
+}
+
+.annalou-cart table.wc-block-cart-items .wc-block-components-product-name {
+	color: var(--wp--preset--color--dark);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 18px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+.annalou-cart table.wc-block-cart-items .wc-block-cart-item__prices {
+	display: none;
+}
+
+/* Délka a příjemce vedle sebe bez popisků, bez oddělovače (viz DESIGN.md). */
+.annalou-checkout-page .wc-block-components-product-metadata {
+	display: flex;
+	flex-direction: row-reverse;
+	flex-wrap: wrap;
+	justify-content: flex-end;
+	gap: 0 14px;
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+.annalou-checkout-page .wc-block-components-product-details {
+	margin: 0;
+}
+
+.annalou-checkout-page .wc-block-components-product-details__d-lka .wc-block-components-product-details__name {
+	display: none;
+}
+
+.annalou-checkout-page .wc-block-components-product-details__pro-koho .wc-block-components-product-details__name {
+	font-weight: 400;
+	text-transform: lowercase;
+}
+
+.annalou-checkout-page .wc-block-components-product-details__pro-koho .wc-block-components-product-details__name::after {
+	content: none;
+}
+
+.annalou-cart .wc-block-cart-item__quantity {
+	display: flex;
+	align-items: center;
+	gap: 18px;
+}
+
+.annalou-checkout-page .wc-block-components-quantity-selector {
+	width: 120px;
+	margin: 0;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius-button);
+}
+
+.annalou-checkout-page .wc-block-components-quantity-selector::after {
+	content: none;
+}
+
+.annalou-checkout-page .wc-block-components-quantity-selector__button {
+	color: var(--wp--preset--color--primary);
+	opacity: 1;
+}
+
+.annalou-cart .wc-block-cart-item__remove-link {
+	color: var(--wp--preset--color--muted) !important;
+	font-size: 14px !important;
+	text-decoration: underline !important;
+}
+
+.annalou-cart table.wc-block-cart-items .wc-block-cart-item__total {
+	color: var(--wp--preset--color--dark);
+	font-weight: 600;
+}
+
+.annalou-cart__back {
+	margin-top: 28px;
+	font-weight: 600;
+}
+
+.annalou-cart__back a {
+	color: var(--wp--preset--color--primary);
+}
+
+/* Souhrn objednávky */
+.annalou-checkout-page .wc-block-components-sidebar .wp-block-woocommerce-cart-order-summary-block,
+.annalou-checkout-page .wp-block-woocommerce-checkout-order-summary-block {
+	padding: 28px;
+	border: 1px solid var(--wp--preset--color--pink-pale);
+	border-radius: 8px;
+	background: var(--wp--preset--color--pink-light);
+}
+
+.annalou-checkout-page .wc-block-cart__totals-title,
+.annalou-checkout-page .wc-block-components-checkout-order-summary__title-text {
+	padding: 0 0 8px !important;
+	color: var(--wp--preset--color--dark);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 26px !important;
+	font-weight: 300 !important;
+	letter-spacing: 0;
+	text-align: left !important;
+	text-transform: none !important;
+}
+
+.annalou-checkout-page .wc-block-components-totals-wrapper {
+	padding: 10px 0;
+	border-color: var(--wp--preset--color--pink-pale);
+}
+
+.annalou-checkout-page .wc-block-components-totals-wrapper:empty {
+	display: none;
+}
+
+.annalou-checkout-page .wc-block-components-totals-coupon .wc-block-components-panel__button {
+	color: var(--wp--preset--color--primary);
+	font-weight: 600;
+}
+
+.annalou-checkout-page .wc-block-components-totals-footer-item {
+	color: var(--wp--preset--color--dark);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 22px;
+	font-weight: 700;
+}
+
+.annalou-checkout-page .wc-block-components-totals-footer-item .wc-block-components-totals-item__label {
+	font-weight: 600;
+}
+
+.annalou-checkout-page .wc-block-cart__submit {
+	margin: 20px 0 0;
+}
+
+.annalou-checkout-page .wc-block-cart__submit-button,
+.annalou-checkout-page .wc-block-components-checkout-place-order-button {
+	width: 100%;
+	min-height: 52px;
+	border-radius: var(--wp--custom--radius-button);
+	font-size: 16px;
+}
+
+.annalou-cart .wc-block-cart__sidebar {
+	align-self: flex-start;
+}
+
+.annalou-cart-empty h2 {
+	margin: 0;
+}
+
+/* Pokladna */
+.annalou-checkout .wc-block-checkout__form--with-step-numbers .wc-block-components-checkout-step--with-step-number {
+	margin-bottom: 40px;
+	padding-left: 0;
+}
+
+.annalou-checkout .wc-block-components-checkout-step__description::before,
+.annalou-checkout .wc-block-components-checkout-step__content::before {
+	content: none !important;
+	display: none;
+}
+
+.annalou-checkout .wc-block-components-checkout-step__heading {
+	margin: 0 0 14px;
+}
+
+.annalou-checkout .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title {
+	color: var(--wp--preset--color--dark);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 28px;
+	font-weight: 300;
+	line-height: 36px;
+}
+
+.annalou-checkout .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title::before {
+	position: static;
+	width: auto;
+	margin-right: 0.3em;
+	font-size: inherit;
+	font-weight: 300;
+	content: counter(checkout-step) ".";
+}
+
+.annalou-checkout .wc-block-components-checkout-step__description {
+	margin-bottom: 14px;
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+.annalou-checkout .wc-block-checkout__guest-checkout-notice {
+	display: none;
+}
+
+.annalou-checkout .wc-block-components-text-input input,
+.annalou-checkout .wc-blocks-components-select__select,
+.annalou-checkout .wc-block-components-textarea {
+	border: 1px solid var(--wp--preset--color--line) !important;
+	border-radius: var(--wp--custom--radius-button) !important;
+}
+
+.annalou-checkout .wc-block-components-text-input.is-active input,
+.annalou-checkout .wc-block-components-text-input input:focus,
+.annalou-checkout .wc-blocks-components-select__select:focus {
+	border-color: var(--wp--preset--color--primary) !important;
+	box-shadow: 0 0 0 1px var(--wp--preset--color--primary);
+}
+
+.annalou-checkout .wc-block-components-radio-control--highlight-checked {
+	border: 2px solid var(--wp--preset--color--primary);
+	border-radius: 8px;
+	background: var(--wp--preset--color--pink-light);
+}
+
+.annalou-checkout .wc-block-components-radio-control--highlight-checked::after,
+.annalou-checkout .wc-block-components-radio-control-accordion-option--checked-option-highlighted {
+	box-shadow: none !important;
+}
+
+.annalou-checkout .wc-block-components-payment-method-label {
+	color: var(--wp--preset--color--dark);
+	font-weight: 600;
+}
+
+.annalou-checkout .wc-block-components-radio-control__input:checked {
+	border-color: var(--wp--preset--color--primary);
+}
+
+.annalou-checkout .wc-block-components-radio-control__input:checked::before {
+	background: var(--wp--preset--color--primary);
+}
+
+.annalou-checkout .wc-block-components-checkbox__input:checked {
+	border-color: var(--wp--preset--color--primary);
+	background: var(--wp--preset--color--primary);
+}
+
+.annalou-checkout .wc-block-components-checkbox__mark {
+	fill: var(--wp--preset--color--white);
+}
+
+.annalou-checkout .wc-block-checkout__terms {
+	margin: 24px 0;
+	padding: 0;
+	border: 0;
+}
+
+.annalou-checkout .wc-block-checkout__terms a,
+.annalou-checkout .wc-block-checkout__add-note a {
+	color: var(--wp--preset--color--primary);
+}
+
+.annalou-checkout .wc-block-checkout__actions_row {
+	display: block;
+}
+
+.annalou-checkout .wp-block-woocommerce-checkout-order-summary-block {
+	padding: 12px;
+}
+
+.annalou-checkout .wc-block-components-checkout-order-summary__title-text {
+	font-size: 24px !important;
+}
+
+.annalou-checkout .wc-block-components-order-summary-item__quantity {
+	border-color: var(--wp--preset--color--primary);
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+	box-shadow: none;
+}
+
+.annalou-checkout .wc-block-components-order-summary-item__description .wc-block-components-product-name {
+	color: var(--wp--preset--color--dark);
+	font-weight: 600;
+}
+
+.annalou-checkout .wc-block-components-order-summary-item__individual-prices {
+	display: none;
+}
+
+/* Potvrzení objednávky */
+.annalou-thanks__summary {
+	padding: 28px;
+	border: 1px solid var(--wp--preset--color--pink-pale);
+	border-radius: 8px;
+	background: var(--wp--preset--color--pink-light);
+}
+
+.annalou-thanks__summary-title {
+	margin: 0;
+	font-size: 26px;
+	font-weight: 300;
+	line-height: 34px;
+}
+
+.annalou-thanks__summary .wc-block-order-confirmation-totals {
+	margin: 0;
+	padding: 0;
+	border: 0;
+}
+
+.annalou-thanks__summary table {
+	width: 100%;
+	margin: 0;
+	border: 0;
+	border-collapse: collapse;
+}
+
+.annalou-thanks__summary thead {
+	display: none;
+}
+
+.annalou-thanks__summary :where(th, td) {
+	padding: 12px 0;
+	border: 0;
+	border-bottom: 1px solid var(--wp--preset--color--pink-pale);
+	background: none;
+	font-size: 15px;
+	vertical-align: top;
+}
+
+.annalou-thanks__summary td:last-child {
+	font-weight: 600;
+	text-align: right;
+	white-space: nowrap;
+}
+
+.annalou-thanks__summary td a {
+	color: var(--wp--preset--color--dark);
+	text-decoration: none;
+}
+
+.annalou-thanks__summary .wc-item-meta {
+	margin: 4px 0 0;
+	padding: 0;
+	color: var(--wp--preset--color--muted);
+	font-size: 13px;
+	list-style: none;
+}
+
+.annalou-thanks__summary .wc-item-meta :where(strong, p) {
+	display: inline;
+	font-weight: 400;
+}
+
+.annalou-thanks__summary tfoot tr:last-child :where(th, td) {
+	border-bottom: 0;
+	color: var(--wp--preset--color--dark);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 22px;
+	font-weight: 700;
+}
+
+@media (max-width: 781px) {
+	.annalou-checkout-page__title {
+		font-size: 34px;
+		line-height: 42px;
+	}
+
+	.annalou-thanks__summary tfoot tr:last-child :where(th, td) {
+		font-size: 18px;
+	}
+
+	.annalou-steps {
+		gap: 8px;
+		font-size: 13px;
+	}
+
+	.annalou-steps__item {
+		gap: 6px;
+	}
+
+	.annalou-steps__item + .annalou-steps__item::before {
+		width: 10px;
+		margin-right: 2px;
+	}
+
+	.annalou-steps__number {
+		width: 24px;
+		height: 24px;
 	}
 }
