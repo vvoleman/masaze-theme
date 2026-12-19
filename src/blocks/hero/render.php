@@ -11,9 +11,13 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-$annalou_media_id = isset( $attributes['mediaId'] ) ? (int) $attributes['mediaId'] : 0;
-$annalou_heading  = isset( $attributes['heading'] ) ? (string) $attributes['heading'] : '';
-$annalou_text     = isset( $attributes['text'] ) ? (string) $attributes['text'] : '';
+$annalou_media_id  = isset( $attributes['mediaId'] ) ? (int) $attributes['mediaId'] : 0;
+$annalou_heading   = isset( $attributes['heading'] ) ? (string) $attributes['heading'] : '';
+$annalou_text      = isset( $attributes['text'] ) ? (string) $attributes['text'] : '';
+$annalou_text_kses = array(
+	'strong' => array(),
+	'br'     => array(),
+);
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'annalou-hero alignfull' ) ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- escapováno jádrem. ?>>
 	<?php
@@ -34,7 +38,7 @@ $annalou_text     = isset( $attributes['text'] ) ? (string) $attributes['text'] 
 	<div class="annalou-hero__inner">
 		<h1><?php echo wp_kses( $annalou_heading, array( 'strong' => array() ) ); ?></h1>
 		<?php if ( '' !== $annalou_text ) : ?>
-			<p><?php echo wp_kses( $annalou_text, array( 'strong' => array(), 'br' => array() ) ); ?></p>
+			<p><?php echo wp_kses( $annalou_text, $annalou_text_kses ); ?></p>
 		<?php endif; ?>
 	</div>
 	<svg class="annalou-hero__arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">

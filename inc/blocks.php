@@ -14,7 +14,7 @@ defined( 'ABSPATH' ) || exit;
 add_action(
 	'init',
 	static function (): void {
-		$build = get_theme_file_path( 'build/blocks' );
+		$build    = get_theme_file_path( 'build/blocks' );
 		$manifest = $build . '/blocks-manifest.php';
 
 		if ( ! is_dir( $build ) ) {
@@ -26,7 +26,8 @@ add_action(
 			return;
 		}
 
-		foreach ( glob( $build . '/*/block.json' ) ?: array() as $block_json ) {
+		$block_jsons = glob( $build . '/*/block.json' );
+		foreach ( false === $block_jsons ? array() : $block_jsons as $block_json ) {
 			register_block_type( dirname( $block_json ) );
 		}
 	}
