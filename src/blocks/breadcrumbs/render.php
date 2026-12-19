@@ -18,8 +18,11 @@ if ( is_home() ) {
 	$annalou_current = $annalou_blog ? get_the_title( $annalou_blog ) : __( 'Novinky', 'annalou' );
 } elseif ( is_singular() ) {
 	$annalou_post_id = isset( $block->context['postId'] ) ? (int) $block->context['postId'] : (int) get_queried_object_id();
-	if ( 'post' === get_post_type( $annalou_post_id ) && $annalou_blog ) {
+	$annalou_type    = get_post_type( $annalou_post_id );
+	if ( 'post' === $annalou_type && $annalou_blog ) {
 		$annalou_items[] = array( get_the_title( $annalou_blog ), (string) get_permalink( $annalou_blog ) );
+	} elseif ( 'product' === $annalou_type && function_exists( 'wc_get_page_id' ) && wc_get_page_id( 'shop' ) > 0 ) {
+		$annalou_items[] = array( get_the_title( wc_get_page_id( 'shop' ) ), (string) get_permalink( wc_get_page_id( 'shop' ) ) );
 	}
 	foreach ( array_reverse( get_post_ancestors( $annalou_post_id ) ) as $annalou_ancestor ) {
 		$annalou_items[] = array( get_the_title( $annalou_ancestor ), (string) get_permalink( $annalou_ancestor ) );

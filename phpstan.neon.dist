@@ -3,3 +3,5 @@ parameters:
 	paths:
 		- functions.php
 		- inc
+	scanFiles:
+		- vendor/php-stubs/woocommerce-stubs/woocommerce-stubs.php
