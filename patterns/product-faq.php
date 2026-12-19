@@ -14,9 +14,16 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
+// Platnost poukazu se nastavuje v pluginu (WooCommerce → Nastavení → Produkty → Dárkové poukazy).
+$annalou_validity = function_exists( 'AnnaLou\\Vouchers\\validity' ) ? \AnnaLou\Vouchers\validity()->label() : __( '12 měsíců', 'annalou' );
+
 $annalou_faq   = array(
 	__( 'Jak a kdy poukaz dostanu?', 'annalou' )          => __( 'Po objednávce vám pošleme platební údaje a QR kód. Jakmile platba dorazí na účet, pošleme poukaz jako PDF e-mailem, obvykle do 1 pracovního dne.', 'annalou' ),
-	__( 'Jak dlouho poukaz platí?', 'annalou' )           => __( '12 měsíců od zaplacení. Po vypršení lze platnost prodloužit za 100 Kč.', 'annalou' ),
+	__( 'Jak dlouho poukaz platí?', 'annalou' )           => sprintf(
+		/* translators: %s: platnost poukazu, např. „12 měsíců“. */
+		__( '%s od zaplacení. Po vypršení lze platnost prodloužit za 100 Kč.', 'annalou' ),
+		$annalou_validity
+	),
 	__( 'Jak si obdarovaný objedná termín?', 'annalou' )  => __( 'Online přes rezervační systém, nebo telefonicky. Při rezervaci uvede kód poukazu. Objednejte se ideálně 7 dní předem a nejpozději 14 dní před koncem platnosti.', 'annalou' ),
 	__( 'Můžu termín zrušit nebo přesunout?', 'annalou' ) => __( 'Ano, nejpozději 1 den před masáží. V den masáže už to nejde a poukaz propadá.', 'annalou' ),
 	__( 'Musí se poukaz tisknout?', 'annalou' )           => __( 'Ano, vytištěný poukaz se odevzdává při masáži. Nelze ho vyměnit za hotovost.', 'annalou' ),
