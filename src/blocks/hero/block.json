@@ -1,0 +1,35 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "annalou/hero",
+	"title": "Hero s obloukem",
+	"category": "theme",
+	"description": "Úvodní fotka s tmavým přechodem, nadpisem a obloukem z loga.",
+	"textdomain": "annalou",
+	"attributes": {
+		"heading": {
+			"type": "string",
+			"default": "Thajské relaxační masáže"
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"mediaId": {
+			"type": "number"
+		},
+		"mediaUrl": {
+			"type": "string",
+			"default": ""
+		}
+	},
+	"supports": {
+		"align": [
+			"full"
+		],
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

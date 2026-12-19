@@ -1,0 +1,16 @@
+.git
+.gitignore
+.gitattributes
+.distignore
+node_modules
+vendor
+src
+dist
+bin
+composer.json
+composer.lock
+package.json
+package-lock.json
+phpcs.xml.dist
+phpstan.neon.dist
+README.md
