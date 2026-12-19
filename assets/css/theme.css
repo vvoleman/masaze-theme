@@ -983,7 +983,7 @@ h4 b {
 	margin-top: 22px;
 }
 
-.annalou-voucher__code {
+.vvoleman-voucher__code {
 	white-space: nowrap;
 }
 
@@ -991,7 +991,7 @@ h4 b {
 	display: none !important;
 }
 
-.annalou-product form.cart :where(.variations th label, .annalou-recipient > label) {
+.annalou-product form.cart :where(.variations th label, .vvoleman-recipient > label) {
 	display: block;
 	margin-bottom: 10px;
 	color: var(--wp--preset--color--dark);
@@ -1070,11 +1070,11 @@ h4 b {
 	outline-offset: 2px;
 }
 
-.annalou-recipient {
+.vvoleman-recipient {
 	margin: 0;
 }
 
-.annalou-recipient__hint {
+.vvoleman-recipient__hint {
 	display: block;
 	margin-top: 4px;
 	color: var(--wp--preset--color--muted);
@@ -1106,7 +1106,7 @@ h4 b {
 	align-items: stretch;
 }
 
-.annalou-product .annalou-recipient {
+.annalou-product .vvoleman-recipient {
 	flex-basis: 100%;
 }
 

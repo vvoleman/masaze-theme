@@ -14,8 +14,8 @@ declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-// Platnost poukazu se nastavuje v pluginu (WooCommerce → Nastavení → Produkty → Dárkové poukazy).
-$annalou_validity = function_exists( 'AnnaLou\\Vouchers\\validity' ) ? \AnnaLou\Vouchers\validity()->label() : __( '12 měsíců', 'annalou' );
+// Platnost poukazu se nastavuje v pluginu vvoleman-vouchers (WooCommerce → Nastavení → Produkty → Dárkové poukazy).
+$annalou_validity = function_exists( 'Vvoleman\\Vouchers\\validity_label' ) ? \Vvoleman\Vouchers\validity_label() : __( '12 měsíců', 'annalou' );
 
 $annalou_faq   = array(
 	__( 'Jak a kdy poukaz dostanu?', 'annalou' )          => __( 'Po objednávce vám pošleme platební údaje a QR kód. Jakmile platba dorazí na účet, pošleme poukaz jako PDF e-mailem, obvykle do 1 pracovního dne.', 'annalou' ),

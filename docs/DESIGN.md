@@ -17,7 +17,7 @@ Zdroj: Claude Design canvas (schváleno Vojtěchem 2026-12-19). Tady je statick�
 | Sablona-404 | 404 (bez vyhledávání) |
 | Woo-obchod / Woo-detail | Výpis poukazů / detail poukazu s náhledem a FAQ |
 | Woo-kosik / Woo-pokladna / Woo-dekujeme | Košík (+ mini košík, prázdný), pokladna (jen převod), děkovací stránka s QR a VS |
-| Woo-emaily-pdf, Woo-poukaz-varianty | E-maily a PDF poukaz – patří do pluginu masaze-vouchers |
+| Woo-emaily-pdf, Woo-poukaz-varianty | E-maily a PDF poukaz – patří do pluginu vvoleman-vouchers (repo masaze-vouchers) |
 
 ## Závazná pravidla vzhledu (Vojtěchův vkus)
 
