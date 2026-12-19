@@ -4,7 +4,7 @@
  * Slug: annalou/pricelist
  * Categories: annalou, text
  * Keywords: ceník, ceny, tabulka
- * Description: Tabulka cen (30/60/90 min) se stylem „Ceník“ a boční panel se stornem, poukazem a permanentkami.
+ * Description: Ceník z produktů v kategorii Masáže (blok Ceník z produktů), poznámka k párové a víkendové masáži a boční panel se stornem, poukazem a permanentkami.
  *
  * @package AnnaLou
  */
@@ -17,9 +17,11 @@ $annalou_shop_url = function_exists( 'wc_get_page_permalink' ) ? wc_get_page_per
 ?>
 <!-- wp:columns {"align":"wide","className":"annalou-pricelist","style":{"spacing":{"blockGap":{"left":"56px","top":"40px"}}}} -->
 <div class="wp-block-columns alignwide annalou-pricelist"><!-- wp:column {"width":""} -->
-<div class="wp-block-column"><!-- wp:table {"hasFixedLayout":false,"className":"is-style-pricelist"} -->
-<figure class="wp-block-table is-style-pricelist"><table><thead><tr><th><?php esc_html_e( 'Masáž', 'annalou' ); ?></th><th>30 min</th><th>60 min</th><th>90 min</th></tr></thead><tbody><tr><td><strong><?php esc_html_e( 'Tradiční thajská masáž', 'annalou' ); ?></strong><br><small><?php esc_html_e( 'suchá, bez oleje', 'annalou' ); ?></small></td><td>—</td><td>1 000</td><td>1 500</td></tr><tr><td><strong><?php esc_html_e( 'Thajská olejová masáž', 'annalou' ); ?></strong><br><small><?php esc_html_e( 'nejoblíbenější', 'annalou' ); ?></small></td><td>—</td><td>1 000</td><td>1 500</td></tr><tr><td><strong><?php esc_html_e( 'Reflexní masáž nohou', 'annalou' ); ?></strong></td><td>600</td><td>1 000</td><td>—</td></tr><tr><td><strong><?php esc_html_e( 'Indická masáž hlavy', 'annalou' ); ?></strong></td><td>600</td><td>1 000</td><td>—</td></tr><tr><td><strong><?php esc_html_e( 'Masáž zad a šíje', 'annalou' ); ?></strong></td><td>600</td><td>1 000</td><td>—</td></tr><tr><td><strong><?php esc_html_e( 'Sportovní masáž', 'annalou' ); ?></strong></td><td>—</td><td>1 000</td><td>1 500</td></tr><tr><td><strong><?php esc_html_e( 'Havajská masáž', 'annalou' ); ?></strong></td><td>—</td><td>1 000</td><td>1 500</td></tr><tr><td><strong><?php esc_html_e( 'Manuální lymfodrenáž', 'annalou' ); ?></strong></td><td>—</td><td>1 000</td><td>1 500</td></tr><tr><td><strong><?php esc_html_e( 'Masáž těhotných', 'annalou' ); ?></strong></td><td>—</td><td>1 000</td><td>1 500</td></tr><tr><td><strong><?php esc_html_e( 'Masáž lávovými kameny', 'annalou' ); ?></strong></td><td>—</td><td>1 500</td><td>1 800</td></tr><tr><td><strong><?php esc_html_e( 'Baňkování', 'annalou' ); ?></strong></td><td>1 000</td><td>—</td><td>—</td></tr><tr><td><strong><?php esc_html_e( 'Medová masáž zad', 'annalou' ); ?></strong></td><td>1 000</td><td>—</td><td>—</td></tr><tr><td><strong><?php esc_html_e( 'Kraniosakrální terapie', 'annalou' ); ?></strong></td><td>1 500</td><td>—</td><td>—</td></tr><tr><td><strong><?php esc_html_e( 'Párová masáž dle výběru', 'annalou' ); ?></strong><br><small><?php esc_html_e( '2 osoby současně', 'annalou' ); ?></small></td><td>—</td><td>3 000</td><td>4 000</td></tr><tr><td><strong><?php esc_html_e( 'Víkendová masáž', 'annalou' ); ?></strong><br><small><?php esc_html_e( 'so–ne', 'annalou' ); ?></small></td><td>—</td><td>1 500</td><td>2 000</td></tr><tr><td><strong><?php esc_html_e( 'Zákazníci nad 60 let', 'annalou' ); ?></strong><br><small><?php esc_html_e( 'thajské masáže dle výběru', 'annalou' ); ?></small></td><td>500</td><td>900</td><td>1 300</td></tr></tbody></table></figure>
-<!-- /wp:table --></div>
+<div class="wp-block-column"><!-- wp:annalou/price-table {"category":"masaze"} /-->
+
+<!-- wp:paragraph {"className":"annalou-note"} -->
+<p class="annalou-note"><?php echo wp_kses( __( '<strong>Párová a víkendová masáž</strong>: párová pro 2 osoby současně 60 min 3 000 Kč, 90 min 4 000 Kč. Víkendová (so–ne) 60 min 1 500 Kč, 90 min 2 000 Kč. Zákazníci nad 60 let mají thajské masáže od 500 Kč.', 'annalou' ), array( 'strong' => array() ) ); ?></p>
+<!-- /wp:paragraph --></div>
 <!-- /wp:column -->
 
 <!-- wp:column {"width":"340px","className":"annalou-aside","style":{"spacing":{"blockGap":"20px"}}} -->

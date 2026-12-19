@@ -743,8 +743,13 @@ h4 b {
 		overflow-x: auto;
 	}
 
-	.wp-block-table.is-style-pricelist :where(th, td) {
-		padding: 12px 8px;
+	.wp-block-table.is-style-pricelist table {
+		font-size: 15px;
+	}
+
+	.wp-block-table.is-style-pricelist :where(th, td),
+	.wp-block-table.is-style-pricelist thead th {
+		padding: 12px 6px;
 	}
 }
 
@@ -819,4 +824,90 @@ h4 b {
 .annalou-pagination .wp-block-query-pagination-numbers {
 	display: flex;
 	gap: 8px;
+}
+
+/* Masáže z obchodu (Product Collection) a ceník z produktů ---------------- */
+
+.annalou-services__grid .wc-block-product-template,
+.annalou-services-list__items .wc-block-product-template {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.annalou-services__grid .wc-block-product-template {
+	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+	gap: 36px 40px;
+}
+
+.annalou-services__grid .wc-block-product,
+.annalou-services-list__items .wc-block-product {
+	margin: 0;
+	text-align: left;
+}
+
+.wc-block-components-product-image.annalou-circle {
+	margin: 0;
+}
+
+.wc-block-components-product-image.annalou-circle :where(a, img) {
+	display: block;
+	width: 100%;
+	height: 100%;
+	margin: 0;
+	object-fit: cover;
+}
+
+/* Produkt bez fotky: jen růžový kruh jako v návrhu, ne šedý zástupný obrázek Woo. */
+.annalou-circle img[src*="woocommerce-placeholder"] {
+	opacity: 0;
+}
+
+.annalou-service-row__title {
+	margin: 0;
+}
+
+:where(.annalou-service__desc, .annalou-service-row__desc) .wp-block-post-excerpt__excerpt {
+	margin: 0;
+}
+
+.annalou-service-row__desc {
+	max-width: 560px;
+}
+
+.annalou-services__extra {
+	margin: 0;
+	margin-top: 8px;
+	color: var(--wp--preset--color--muted);
+	font-size: 15px;
+}
+
+.annalou-services__extra strong {
+	color: var(--wp--preset--color--dark);
+}
+
+.wp-block-table.is-style-pricelist tbody th {
+	color: var(--wp--preset--color--dark);
+	font-weight: 600;
+}
+
+.wp-block-table.is-style-pricelist tbody th a {
+	color: inherit;
+	text-decoration: none;
+}
+
+.wp-block-table.is-style-pricelist tbody th a:hover {
+	color: var(--wp--preset--color--primary);
+	text-decoration: underline;
+}
+
+.wp-block-table.is-style-pricelist figcaption {
+	margin-top: 12px;
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+	text-align: left;
+}
+
+.annalou-pricelist .annalou-note {
+	margin-top: 32px;
 }

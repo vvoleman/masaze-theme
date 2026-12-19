@@ -4,7 +4,7 @@
  * Slug: annalou/services
  * Categories: annalou, featured
  * Keywords: masáže, služby, ceník
- * Description: Mřížka služeb s malou kulatou fotkou, popisem a délkou, odkaz na ceník.
+ * Description: Doporučené masáže z obchodu (hvězdička u produktu) v mřížce s malou kulatou fotkou, popisem a cenami, odkaz na ceník.
  *
  * @package AnnaLou
  */
@@ -12,6 +12,22 @@
 declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
+
+$annalou_query = (string) wp_json_encode(
+	array(
+		'queryId'       => 22,
+		'query'         => AnnaLou\Theme\massage_query( 9, true ),
+		'tagName'       => 'div',
+		'displayLayout' => array(
+			'type'          => 'flex',
+			'columns'       => 3,
+			'shrinkColumns' => true,
+		),
+		'dimensions'    => array( 'widthType' => 'fill' ),
+		'hideControls'  => array( 'inherit' ),
+		'className'     => 'annalou-services__grid',
+	)
+);
 ?>
 <!-- wp:group {"tagName":"section","align":"full","className":"annalou-services","style":{"spacing":{"padding":{"top":"88px","bottom":"88px"},"blockGap":"48px"}},"backgroundColor":"pink-light","layout":{"type":"constrained","contentSize":"1160px"}} -->
 <section class="wp-block-group alignfull annalou-services has-pink-light-background-color has-background" style="padding-top:88px;padding-bottom:88px"><!-- wp:group {"className":"annalou-section-head","layout":{"type":"flex","flexWrap":"wrap","justifyContent":"space-between","verticalAlignment":"bottom"}} -->
@@ -24,206 +40,33 @@ defined( 'ABSPATH' ) || exit;
 <!-- /wp:paragraph --></div>
 <!-- /wp:group -->
 
-<!-- wp:group {"className":"annalou-services__grid","style":{"spacing":{"blockGap":{"top":"36px","left":"40px"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"280px"}} -->
-<div class="wp-block-group annalou-services__grid">
+<!-- wp:woocommerce/product-collection <?php echo $annalou_query; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku. ?> -->
+<div class="wp-block-woocommerce-product-collection annalou-services__grid"><!-- wp:woocommerce/product-template -->
 <!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
+<div class="wp-block-group annalou-service"><!-- wp:woocommerce/product-image {"showSaleBadge":false,"imageSizing":"thumbnail","isDescendentOfQueryLoop":true,"className":"annalou-circle annalou-circle--64"} /-->
 
 <!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Tradiční thajská masáž', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
+<div class="wp-block-group annalou-service__text"><!-- wp:post-title {"level":3,"isLink":true,"className":"annalou-service__title","__woocommerceNamespace":"woocommerce/product-collection/product-title"} /-->
 
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Bez oleje, v pohodlném oblečení. Tlak a protažení celého těla.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
+<!-- wp:post-excerpt {"excerptLength":12,"className":"annalou-service__desc","__woocommerceNamespace":"woocommerce/product-collection/product-summary"} /-->
 
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '60 / 90 min · od 1 000 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
+<!-- wp:annalou/service-prices {"className":"annalou-service__meta"} /--></div>
 <!-- /wp:group --></div>
 <!-- /wp:group -->
+<!-- /wp:woocommerce/product-template --></div>
+<!-- /wp:woocommerce/product-collection -->
 
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Thajská olejová masáž', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Thajská technika s teplým olejem. U nás nejoblíbenější.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '60 / 90 min · od 1 000 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Masáž zad a šíje', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Krk, šíje, ramena a paže. Uleví při bolestech hlavy.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '30 / 60 min · od 600 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Reflexní masáž nohou', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Tlak na reflexní body chodidel a lýtek.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '30 / 60 min · od 600 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Indická masáž hlavy', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Antistresová masáž hlavy, šíje a ramen.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '30 / 60 min · od 600 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Masáž lávovými kameny', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Nahřáté kameny a olej prohřejí svaly do hloubky.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '60 / 90 min · od 1 500 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Masáž těhotných', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Vleže na boku na polštářích, šetrný tlak.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '60 / 90 min · od 1 000 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaze/' ) ); ?>"><?php esc_html_e( 'Manuální lymfodrenáž', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Jemné rytmické tahy, pomáhají při otocích.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( '60 / 90 min · od 1 000 Kč', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service","layout":{"type":"flex","flexWrap":"nowrap","verticalAlignment":"top"}} -->
-<div class="wp-block-group annalou-service"><!-- wp:group {"className":"annalou-circle annalou-circle--64","layout":{"type":"default"}} -->
-<div class="wp-block-group annalou-circle annalou-circle--64"><!-- wp:image {"sizeSlug":"thumbnail","linkDestination":"none"} -->
-<figure class="wp-block-image size-thumbnail"><img alt=""/></figure>
-<!-- /wp:image --></div>
-<!-- /wp:group -->
-
-<!-- wp:group {"className":"annalou-service__text","layout":{"type":"flex","orientation":"vertical"}} -->
-<div class="wp-block-group annalou-service__text"><!-- wp:heading {"level":3,"className":"annalou-service__title"} -->
-<h3 class="wp-block-heading annalou-service__title"><a href="<?php echo esc_url( home_url( '/masaz-az-k-vam/' ) ); ?>"><?php esc_html_e( 'Masáž až k vám', 'annalou' ); ?></a></h3>
-<!-- /wp:heading -->
-
-<!-- wp:paragraph {"className":"annalou-service__desc"} -->
-<p class="annalou-service__desc"><?php esc_html_e( 'Přijedeme domů, do hotelu nebo do firmy.', 'annalou' ); ?></p>
-<!-- /wp:paragraph -->
-
-<!-- wp:paragraph {"className":"annalou-service__meta"} -->
-<p class="annalou-service__meta"><?php esc_html_e( 'cena po domluvě', 'annalou' ); ?></p>
-<!-- /wp:paragraph --></div>
-<!-- /wp:group --></div>
-<!-- /wp:group -->
-
-</div>
-<!-- /wp:group --></section>
+<!-- wp:paragraph {"className":"annalou-services__extra"} -->
+<p class="annalou-services__extra">
+<?php
+echo wp_kses(
+	sprintf( /* translators: %s: odkaz na stránku Masáž až k vám. */ __( '<strong>Masáž až k vám:</strong> přijedeme domů, do hotelu nebo do firmy. <a href="%s">Více o výjezdech</a>', 'annalou' ), esc_url( home_url( '/masaz-az-k-vam/' ) ) ),
+	array(
+		'strong' => array(),
+		'a'      => array( 'href' => array() ),
+	)
+);
+?>
+</p>
+<!-- /wp:paragraph --></section>
 <!-- /wp:group -->
