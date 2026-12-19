@@ -1489,7 +1489,7 @@ h4 b {
 }
 
 .annalou-faq__lead {
-	margin: 0;
+	margin: 12px 0 0;
 	color: var(--wp--preset--color--muted);
 }
 
