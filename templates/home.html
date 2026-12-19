@@ -5,27 +5,29 @@
 <div class="wp-block-group annalou-page-header has-white-color has-page-header-gradient-background has-text-color has-background" style="padding-top:36px;padding-bottom:76px"><!-- wp:annalou/breadcrumbs /-->
 
 <!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
-<h1 class="wp-block-heading" style="margin-top:0;margin-bottom:0"><strong>Novinky</strong></h1>
+<h1 class="wp-block-heading" style="margin-top:0;margin-bottom:0">Nejnovější <strong>příspěvky</strong></h1>
 <!-- /wp:heading --></div>
 <!-- /wp:group -->
 
-<!-- wp:query {"queryId":1,"query":{"inherit":true,"perPage":9},"layout":{"type":"constrained","contentSize":"1160px"}} -->
-<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"40px"}},"layout":{"type":"grid","columnCount":3}} -->
-<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /-->
-
-<!-- wp:post-title {"isLink":true,"level":2,"style":{"typography":{"fontSize":"18px","fontWeight":"500","lineHeight":"26px","letterSpacing":"0"},"spacing":{"margin":{"top":"0","bottom":"0"}}}} /-->
+<!-- wp:query {"queryId":1,"query":{"inherit":true,"perPage":9},"className":"annalou-posts","layout":{"type":"constrained","contentSize":"1160px"}} -->
+<div class="wp-block-query annalou-posts"><!-- wp:post-template {"style":{"spacing":{"blockGap":{"top":"48px","left":"40px"}}},"layout":{"type":"grid","columnCount":3,"minimumColumnWidth":"260px"}} -->
+<!-- wp:group {"className":"annalou-post-card","style":{"spacing":{"blockGap":"12px"}},"layout":{"type":"flex","orientation":"vertical","justifyContent":"stretch"}} -->
+<div class="wp-block-group annalou-post-card"><!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2","className":"annalou-thumb"} /-->
 
 <!-- wp:post-date {"format":"j. F Y"} /-->
 
-<!-- wp:post-excerpt {"excerptLength":24,"style":{"typography":{"fontSize":"15px","lineHeight":"23px"}},"textColor":"muted"} /-->
+<!-- wp:post-title {"isLink":true,"level":2,"className":"annalou-post-card__title"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":24,"className":"annalou-post-card__excerpt"} /--></div>
+<!-- /wp:group -->
 <!-- /wp:post-template -->
 
-<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
-<!-- wp:query-pagination-previous {"label":"Novější"} /-->
+<!-- wp:query-pagination {"className":"annalou-pagination","layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"←"} /-->
 
 <!-- wp:query-pagination-numbers /-->
 
-<!-- wp:query-pagination-next {"label":"Starší"} /-->
+<!-- wp:query-pagination-next {"label":"→"} /-->
 <!-- /wp:query-pagination -->
 
 <!-- wp:query-no-results -->

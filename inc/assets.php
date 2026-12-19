@@ -77,6 +77,20 @@ add_filter(
 	2
 );
 
+// Karta příspěvku bez náhledového obrázku: růžová plocha místo prázdného místa (jako v návrhu).
+add_filter(
+	'render_block_core/post-featured-image',
+	static function ( string $content, array $block ): string {
+		$class = $block['attrs']['className'] ?? '';
+		if ( '' !== $content || ! is_string( $class ) || ! str_contains( $class, 'annalou-thumb' ) ) {
+			return $content;
+		}
+		return '<div class="annalou-thumb-placeholder" aria-hidden="true"></div>';
+	},
+	10,
+	2
+);
+
 // Nadpis záhlaví podstránky: poslední slovo tučně („Kurzy **masáže**“), jako v návrhu.
 add_filter(
 	'render_block_core/post-title',

@@ -344,6 +344,7 @@ h4 b {
 }
 
 .annalou-note {
+	box-sizing: border-box;
 	padding: 18px 22px;
 	border-left: 4px solid var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--pink-light);
@@ -653,4 +654,169 @@ h4 b {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
 	}
+}
+
+/* Podstránky: seznam masáží, ceník, boční panel --------------------------- */
+
+.annalou-circle--200 { flex: none; width: 200px; height: 200px; }
+
+.annalou-service-row {
+	display: grid;
+	grid-template-columns: 200px minmax(0, 1fr) minmax(220px, auto);
+	gap: 40px;
+	align-items: center;
+	margin: 0 !important;
+	padding: 36px 0;
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.annalou-service-row__text > * {
+	margin: 0;
+}
+
+.annalou-service-row__text > p:not([class]) {
+	max-width: 560px;
+}
+
+.annalou-service-row__title {
+	color: var(--wp--preset--color--primary);
+	font-size: 24px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 32px;
+}
+
+.annalou-service-row__actions {
+	gap: 10px;
+}
+
+.annalou-services-list > .annalou-note {
+	margin-top: 40px;
+}
+
+.annalou-aside .annalou-card {
+	padding: 28px;
+}
+
+.annalou-aside h3 {
+	margin: 0;
+	font-size: 24px;
+}
+
+.annalou-aside p {
+	margin: 0;
+}
+
+.annalou-card.is-accent {
+	border: 0;
+}
+
+.annalou-link-strong a {
+	font-weight: 600;
+}
+
+@media (min-width: 782px) {
+	.annalou-aside {
+		position: sticky;
+		top: 24px;
+	}
+}
+
+.annalou-photo img {
+	width: 100%;
+	background: var(--wp--preset--color--pink-pale);
+}
+
+@media (max-width: 781px) {
+	.annalou-service-row {
+		grid-template-columns: 1fr;
+		gap: 20px;
+		justify-items: start;
+	}
+
+	.annalou-service-row .annalou-circle--200 {
+		width: 140px;
+		height: 140px;
+	}
+
+	.wp-block-table.is-style-pricelist {
+		overflow-x: auto;
+	}
+
+	.wp-block-table.is-style-pricelist :where(th, td) {
+		padding: 12px 8px;
+	}
+}
+
+/* Novinky: karty příspěvků a stránkování ---------------------------------- */
+
+.annalou-post-card {
+	gap: 12px;
+}
+
+.annalou-post-card > * {
+	margin: 0;
+}
+
+.annalou-thumb img,
+.annalou-thumb-placeholder {
+	width: 100%;
+	aspect-ratio: 3 / 2;
+	background: var(--wp--preset--color--pink-pale);
+	object-fit: cover;
+}
+
+.annalou-post-card__title {
+	font-size: 22px;
+	font-weight: 600;
+	letter-spacing: 0;
+	line-height: 30px;
+}
+
+.annalou-post-card__title a {
+	color: var(--wp--preset--color--primary);
+	text-decoration: none;
+}
+
+.annalou-post-card__title a:hover {
+	text-decoration: underline;
+}
+
+.annalou-post-card__excerpt .wp-block-post-excerpt__excerpt {
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+	font-size: 15px;
+	line-height: 24px;
+}
+
+.annalou-pagination {
+	gap: 8px;
+	margin-top: 56px;
+	font-family: var(--wp--preset--font-family--heading);
+	font-weight: 600;
+}
+
+.annalou-pagination :where(.page-numbers, .wp-block-query-pagination-previous, .wp-block-query-pagination-next) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: border-box;
+	min-width: 44px;
+	height: 44px;
+	margin: 0;
+	border: 1px solid var(--wp--preset--color--line);
+	border-radius: var(--wp--custom--radius-button);
+	color: var(--wp--preset--color--dark);
+	text-decoration: none;
+}
+
+.annalou-pagination .page-numbers.current {
+	border-color: var(--wp--preset--color--primary);
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+}
+
+.annalou-pagination .wp-block-query-pagination-numbers {
+	display: flex;
+	gap: 8px;
 }
