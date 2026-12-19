@@ -1,0 +1,79 @@
+<?php
+/**
+ * Styly šablony, styly bloků a drobná nastavení editoru.
+ *
+ * @package AnnaLou
+ */
+
+declare(strict_types=1);
+
+namespace AnnaLou\Theme;
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'after_setup_theme',
+	static function (): void {
+		add_theme_support( 'editor-styles' );
+		add_editor_style( 'assets/css/theme.css' );
+		add_post_type_support( 'page', 'excerpt' );
+	}
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	static function (): void {
+		$version = (string) wp_get_theme()->get( 'Version' );
+		wp_enqueue_style( 'annalou', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );
+	}
+);
+
+add_action(
+	'init',
+	static function (): void {
+		register_block_style(
+			'core/table',
+			array(
+				'name'  => 'pricelist',
+				'label' => __( 'Ceník', 'annalou' ),
+			)
+		);
+		register_block_pattern_category( 'annalou', array( 'label' => __( 'Anna Lou', 'annalou' ) ) );
+	}
+);
+
+// Výtah stránky v záhlaví jen ručně vyplněný (ne automaticky z obsahu).
+add_filter(
+	'render_block_core/post-excerpt',
+	static function ( string $content, array $block ): string {
+		$class = $block['attrs']['className'] ?? '';
+		if ( is_string( $class ) && str_contains( $class, 'annalou-page-header__lead' ) && ! has_excerpt() ) {
+			return '';
+		}
+		return $content;
+	},
+	10,
+	2
+);
+
+// Nadpis záhlaví podstránky: poslední slovo tučně („Kurzy **masáže**“), jako v návrhu.
+add_filter(
+	'render_block_core/post-title',
+	static function ( string $content, array $block ): string {
+		$class = $block['attrs']['className'] ?? '';
+		if ( ! is_string( $class ) || ! str_contains( $class, 'annalou-title-accent' ) || str_contains( $content, '<strong' ) ) {
+			return $content;
+		}
+		return (string) preg_replace( '/(\s|>)([^\s<>]+)(<\/(?:a|h[1-6])>)/u', '$1<strong>$2</strong>$3', $content, 1 );
+	},
+	10,
+	2
+);
+
+// Woo do hlavičky sám vkládá ikonu účtu; e-shop je bez zákaznických účtů.
+add_filter(
+	'hooked_block_types',
+	static function ( array $hooked ): array {
+		return array_values( array_diff( $hooked, array( 'woocommerce/customer-account' ) ) );
+	}
+);

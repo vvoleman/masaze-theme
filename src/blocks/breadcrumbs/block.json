@@ -1,0 +1,14 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "annalou/breadcrumbs",
+	"title": "Drobečková navigace",
+	"category": "theme",
+	"icon": "arrow-right-alt2",
+	"description": "Úvod / nadřazené stránky / aktuální stránka.",
+	"textdomain": "annalou",
+	"usesContext": [ "postId", "postType" ],
+	"supports": { "html": false, "color": { "text": true, "link": true }, "typography": { "fontSize": true } },
+	"editorScript": "file:./index.js",
+	"render": "file:./render.php"
+}

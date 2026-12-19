@@ -32,10 +32,3 @@ add_action(
 		}
 	}
 );
-
-add_action(
-	'init',
-	static function (): void {
-		register_block_pattern_category( 'annalou', array( 'label' => __( 'Anna Lou', 'annalou' ) ) );
-	}
-);

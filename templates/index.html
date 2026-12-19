@@ -1,7 +1,41 @@
-<!-- wp:template-part {"slug":"header","area":"header"} /-->
-<!-- wp:group {"tagName":"main","layout":{"type":"constrained"}} -->
-<main class="wp-block-group"><!-- wp:query {"queryId":1,"query":{"inherit":true}} -->
-<div class="wp-block-query"><!-- wp:post-template --><!-- wp:post-title {"isLink":true} /--><!-- wp:post-excerpt /--><!-- /wp:post-template --></div>
+<!-- wp:template-part {"slug":"header","tagName":"header"} /-->
+
+<!-- wp:group {"tagName":"main","style":{"spacing":{"margin":{"top":"0"},"blockGap":"32px"}},"layout":{"type":"default"}} -->
+<main class="wp-block-group" style="margin-top:0"><!-- wp:group {"className":"annalou-page-header","style":{"spacing":{"padding":{"top":"36px","bottom":"76px"},"blockGap":"8px"}},"gradient":"page-header","textColor":"white","layout":{"type":"constrained","contentSize":"1160px"}} -->
+<div class="wp-block-group annalou-page-header has-white-color has-page-header-gradient-background has-text-color has-background" style="padding-top:36px;padding-bottom:76px"><!-- wp:annalou/breadcrumbs /-->
+
+<!-- wp:heading {"level":1,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} -->
+<h1 class="wp-block-heading" style="margin-top:0;margin-bottom:0"><strong>Novinky</strong></h1>
+<!-- /wp:heading --></div>
+<!-- /wp:group -->
+
+<!-- wp:query {"queryId":1,"query":{"inherit":true,"perPage":9},"layout":{"type":"constrained","contentSize":"1160px"}} -->
+<div class="wp-block-query"><!-- wp:post-template {"style":{"spacing":{"blockGap":"40px"}},"layout":{"type":"grid","columnCount":3}} -->
+<!-- wp:post-featured-image {"isLink":true,"aspectRatio":"3/2"} /-->
+
+<!-- wp:post-title {"isLink":true,"level":2,"style":{"typography":{"fontSize":"18px","fontWeight":"500","lineHeight":"26px","letterSpacing":"0"},"spacing":{"margin":{"top":"0","bottom":"0"}}}} /-->
+
+<!-- wp:post-date {"format":"j. F Y"} /-->
+
+<!-- wp:post-excerpt {"excerptLength":24,"style":{"typography":{"fontSize":"15px","lineHeight":"23px"}},"textColor":"muted"} /-->
+<!-- /wp:post-template -->
+
+<!-- wp:query-pagination {"layout":{"type":"flex","justifyContent":"center"}} -->
+<!-- wp:query-pagination-previous {"label":"Novější"} /-->
+
+<!-- wp:query-pagination-numbers /-->
+
+<!-- wp:query-pagination-next {"label":"Starší"} /-->
+<!-- /wp:query-pagination -->
+
+<!-- wp:query-no-results -->
+<!-- wp:paragraph -->
+<p>Zatím tu nic není.</p>
+<!-- /wp:paragraph -->
+<!-- /wp:query-no-results --></div>
 <!-- /wp:query --></main>
 <!-- /wp:group -->
-<!-- wp:template-part {"slug":"footer","area":"footer"} /-->
+
+<!-- wp:template-part {"slug":"contact","tagName":"div"} /-->
+
+<!-- wp:template-part {"slug":"footer","tagName":"div"} /-->
