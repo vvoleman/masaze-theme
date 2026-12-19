@@ -72,6 +72,7 @@
 		},
 		"custom": {
 			"radius": "0",
+			"radius-button": "6px",
 			"header-height": "96px"
 		},
 		"blocks": {
@@ -100,7 +101,7 @@
 			},
 			"button": {
 				"color": { "background": "var(--wp--preset--color--primary)", "text": "var(--wp--preset--color--white)" },
-				"border": { "radius": "var(--wp--custom--radius)" },
+				"border": { "radius": "var(--wp--custom--radius-button)" },
 				"spacing": { "padding": { "top": "13px", "bottom": "13px", "left": "28px", "right": "28px" } },
 				"typography": { "fontFamily": "var(--wp--preset--font-family--heading)", "fontWeight": "600", "fontSize": "var(--wp--preset--font-size--medium)", "lineHeight": "1.5" },
 				":hover": { "color": { "background": "var(--wp--preset--color--primary-dark)", "text": "var(--wp--preset--color--white)" } },

@@ -1,6 +1,6 @@
 /*
  * Anna Lou – styly, které theme.json neumí (hlavička, záhlaví s obloukem, kontaktní blok, patička, drobné prvky).
- * Barvy a písma jen přes proměnné z theme.json. Žádná kurzíva, žádné zaoblení (DESIGN.md).
+ * Barvy a písma jen přes proměnné z theme.json. Žádná kurzíva, zaoblená jen tlačítka (6 px), ostatní hranaté (DESIGN.md).
  */
 
 /* Základ ---------------------------------------------------------------- */
@@ -63,7 +63,7 @@ h4 b {
 	min-height: 50px;
 	padding: 0 28px;
 	border: 2px solid var(--wp--preset--color--primary);
-	border-radius: var(--wp--custom--radius);
+	border-radius: var(--wp--custom--radius-button);
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--white);
 	font-family: var(--wp--preset--font-family--heading);
@@ -424,5 +424,233 @@ h4 b {
 
 	.annalou-footer > .wp-block-group > p {
 		flex: none;
+	}
+}
+
+/* Úvodní stránka -------------------------------------------------------- */
+
+/* Kulaté fotky s pevnou velikostí; prázdný obrázek = bledě růžový kruh. */
+.annalou-circle--180 { width: 180px; height: 180px; }
+.annalou-circle--220 { width: 220px; height: 220px; }
+.annalou-circle--64 { flex: none; width: 64px; height: 64px; }
+
+.annalou-circle > .wp-block-image,
+.annalou-circle > .wp-block-image img {
+	width: 100%;
+	height: 100%;
+	margin: 0;
+}
+
+.annalou-circle > .wp-block-image img {
+	object-fit: cover;
+}
+
+.annalou-feature {
+	gap: 20px;
+	text-align: center;
+}
+
+.annalou-feature > p {
+	margin: 0;
+}
+
+.annalou-feature__title {
+	font-size: 20px;
+	line-height: 28px;
+}
+
+.annalou-feature > p:last-child {
+	max-width: 240px;
+}
+
+.annalou-section-head {
+	align-items: baseline !important;
+	gap: 16px;
+}
+
+.annalou-section-head > h2 {
+	margin: 0;
+}
+
+.annalou-more {
+	margin: 0;
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 18px;
+}
+
+.annalou-more a {
+	color: var(--wp--preset--color--dark);
+	text-decoration: none;
+}
+
+.annalou-more strong {
+	color: var(--wp--preset--color--primary);
+	font-weight: 400;
+}
+
+.annalou-more a:hover strong {
+	text-decoration: underline;
+}
+
+.annalou-service {
+	gap: 16px;
+}
+
+.annalou-service__text {
+	gap: 2px;
+}
+
+.annalou-service__text > * {
+	margin: 0;
+}
+
+.annalou-service__title {
+	font-size: 18px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 26px;
+}
+
+.annalou-service__title a {
+	color: var(--wp--preset--color--primary);
+	text-decoration: none;
+}
+
+.annalou-service__title a:hover {
+	color: var(--wp--preset--color--primary-dark);
+	text-decoration: underline;
+}
+
+.annalou-service__desc {
+	color: var(--wp--preset--color--muted);
+	font-size: 15px;
+	line-height: 23px;
+}
+
+.annalou-service__meta {
+	color: var(--wp--preset--color--dark);
+	font-size: 14px;
+	font-weight: 600;
+}
+
+.annalou-team__label {
+	margin: 0;
+	font-size: 28px;
+	line-height: 34px;
+}
+
+.annalou-person {
+	gap: 14px;
+}
+
+.annalou-person > p {
+	margin: 0;
+}
+
+.annalou-person__name {
+	color: var(--wp--preset--color--dark);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: 20px;
+	font-weight: 600;
+}
+
+.annalou-person__role {
+	margin-top: -10px !important;
+	color: var(--wp--preset--color--muted);
+	font-size: 14px;
+}
+
+.annalou-gift h2 {
+	margin: 0;
+	font-size: 38px;
+	line-height: 46px;
+}
+
+.annalou-gift__text {
+	max-width: 640px;
+}
+
+.annalou-gift__text p {
+	margin: 0;
+	color: rgba(255, 255, 255, 0.9);
+	font-size: 17px;
+}
+
+.wp-block-button.is-style-inverse > .wp-block-button__link {
+	background: var(--wp--preset--color--white);
+	color: var(--wp--preset--color--primary);
+}
+
+.wp-block-button.is-style-inverse > .wp-block-button__link:hover {
+	background: var(--wp--preset--color--pink-light);
+	color: var(--wp--preset--color--primary-dark);
+}
+
+.annalou-latest {
+	border-bottom: 1px solid var(--wp--preset--color--line);
+}
+
+.annalou-latest h2 strong {
+	color: var(--wp--preset--color--primary);
+}
+
+.annalou-post-teaser .wp-block-post-title {
+	margin: 0;
+	font-size: 18px;
+	font-weight: 500;
+	letter-spacing: 0;
+	line-height: 26px;
+}
+
+.annalou-post-teaser .wp-block-post-title a {
+	color: var(--wp--preset--color--primary);
+	text-decoration: none;
+}
+
+.annalou-post-teaser .wp-block-post-title a:hover {
+	text-decoration: underline;
+}
+
+.annalou-post-teaser .wp-block-post-excerpt__excerpt {
+	margin: 0;
+	color: var(--wp--preset--color--muted);
+	font-size: 15px;
+	line-height: 23px;
+}
+
+.annalou-closing__lead {
+	margin: 0;
+	color: var(--wp--preset--color--dark);
+	font-family: var(--wp--preset--font-family--heading);
+	font-size: clamp(24px, 3vw, 32px);
+	font-weight: 300;
+	letter-spacing: -0.02em;
+	line-height: 1.3;
+}
+
+.annalou-closing__invite {
+	color: var(--wp--preset--color--primary);
+	font-size: 22px;
+}
+
+/* Úvodní stránka nemá záhlaví ani mezeru pod hlavičkou. */
+.home .wp-block-post-content > .annalou-hero:first-child {
+	margin-top: 0;
+}
+
+.annalou-front > * {
+	margin-block: 0;
+}
+
+@media (max-width: 600px) {
+	.annalou-circle--180,
+	.annalou-circle--220 {
+		width: 150px;
+		height: 150px;
+	}
+
+	.annalou-team .wp-block-group.is-layout-grid {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 20px;
 	}
 }

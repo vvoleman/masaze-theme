@@ -38,6 +38,13 @@ add_action(
 				'label' => __( 'Ceník', 'annalou' ),
 			)
 		);
+		register_block_style(
+			'core/button',
+			array(
+				'name'  => 'inverse',
+				'label' => __( 'Bílé (na barevném pozadí)', 'annalou' ),
+			)
+		);
 		register_block_pattern_category( 'annalou', array( 'label' => __( 'Anna Lou', 'annalou' ) ) );
 	}
 );
@@ -48,6 +55,20 @@ add_filter(
 	static function ( string $content, array $block ): string {
 		$class = $block['attrs']['className'] ?? '';
 		if ( is_string( $class ) && str_contains( $class, 'annalou-page-header__lead' ) && ! has_excerpt() ) {
+			return '';
+		}
+		return $content;
+	},
+	10,
+	2
+);
+
+// Sekce „Nejnovější příspěvky“ bez příspěvků se nevykreslí vůbec (ani nadpis).
+add_filter(
+	'render_block_core/group',
+	static function ( string $content, array $block ): string {
+		$class = $block['attrs']['className'] ?? '';
+		if ( is_string( $class ) && str_contains( $class, 'annalou-latest' ) && ! str_contains( $content, 'wp-block-post-template' ) ) {
 			return '';
 		}
 		return $content;

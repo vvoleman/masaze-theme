@@ -24,7 +24,7 @@ Zdroj: Claude Design canvas (schváleno Vojtěchem 2026-12-19). Tady je statick�
 - Bílý základ, magenta `#C2187A` jen na tlačítka, odkazy a akcenty; logo magenta `#DE2588`; světle růžová `#FDF3F8` pro střídání sekcí; tmavá `#1E1A1C` pro kontaktní blok a patičku.
 - Nadpisy **Montserrat** (300 + jedno slovo 700, případně v magenta „boxu“), text **Open Sans**. Fonty hostovat lokálně (žádné Google Fonts CDN).
 - **Žádná kurzíva nikde.** Žádné „umělecké“ serify, žádné zemité barvy.
-- Hranaté prvky (bez zaoblení), plná tlačítka, vzdušně, málo prvků („přeplácané“ je hlavní výtka).
+- Hranaté prvky (bez zaoblení), jen tlačítka mají zaoblení 6 px (jako v návrhu Modernizace), plná tlačítka, vzdušně, málo prvků („přeplácané“ je hlavní výtka).
 - Hero homepage: fotka přes celou šířku, tmavý přechod, text vlevo, spodní hrana jako oblouk z loga (SVG viz blok `annalou/hero`).
 - Záhlaví podstránek: **malé**, gradient tmavá → magenta, **bez fotky**, drobečková navigace, oblouk 60 px.
 - Hlavička: tenký tmavý pruh (adresa, otevírací doba, telefon), pod ním bílá lišta s logem, menu VELKÝMI písmeny, ikona košíku s počtem, tlačítko „Rezervace“ (externí rezervace.masazeusti.cz).
