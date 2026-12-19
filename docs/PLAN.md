@@ -6,10 +6,10 @@ Cíl: FSE bloková šablona podle `docs/DESIGN.md`, homepage plně upravitelná 
 
 Vojtěch chce mít telefon, e-mail, adresu, otevírací dobu apod. upravitelné v administraci a ideálně propsané i do WooCommerce.
 
-Hotovo v samostatném base pluginu [masaze-core](https://github.com/vvoleman/masaze-core) (`annalou-core`), ne v šabloně: údaje firmy jsou podle pravidel WordPressu „plugin territory“, nesmí zmizet při změně šablony a plugin poukazů nemá záviset na šabloně.
+Hotovo v samostatném base pluginu [masaze-core](https://github.com/vvoleman/masaze-core) (`vt-core`), ne v šabloně: údaje firmy jsou podle pravidel WordPressu „plugin territory“, nesmí zmizet při změně šablony a plugin poukazů nemá záviset na šabloně.
 
-- **Nastavení → Údaje salonu**, option `annalou_site`, Block Bindings zdroj `annalou/site-info`, bloky `annalou/topbar`, `annalou/opening-hours`, `annalou/contact-card`, propojení s WooCommerce a filtr `vvoleman_vouchers/site_info`.
-- Šablona v PHP na pluginu nezávisí: v patternech a šablonách jen používá jeho bloky a vazby (`{"source":"annalou/site-info","args":{"key":"phone"}}`). Bez pluginu se bloky nevykreslí a navázaná tlačítka mají statický text a odkaz z patternu.
+- **Nastavení → Údaje provozovny**, option `vvoleman_core_site_info`, Block Bindings zdroj `vvoleman-core/site-info`, bloky `vvoleman-core/topbar`, `vvoleman-core/opening-hours`, `vvoleman-core/contact-card`, propojení s WooCommerce a filtr `vvoleman_vouchers/site_info`.
+- Šablona v PHP na pluginu nezávisí: v patternech a šablonách jen používá jeho bloky a vazby (`{"source":"vvoleman-core/site-info","args":{"key":"phone"}}`). Bez pluginu se bloky nevykreslí a navázaná tlačítka mají statický text a odkaz z patternu.
 
 ## 2. Základ šablony
 
@@ -20,7 +20,7 @@ Hotovo v samostatném base pluginu [masaze-core](https://github.com/vvoleman/mas
 ## 3. Homepage z bloků
 
 Šablona `front-page.html` složená z patternů a vlastních bloků tak, aby se vše dalo upravit v editoru:
-`annalou/hero` (existuje), sekce „Nabízíme vám **thajské** masáže“ (3 kulaté fotky), služby, magenta sekce Dárkové poukazy, atd. – podle `design/html/Modernizace.html`. Opakovatelné části jako patterny v `patterns/` (kategorie Anna Lou), ne natvrdo.
+`vvoleman-theme/hero` (existuje), sekce „Nabízíme vám **thajské** masáže“ (3 kulaté fotky), služby, magenta sekce Dárkové poukazy, atd. – podle `design/html/Modernizace.html`. Opakovatelné části jako patterny v `patterns/` (kategorie Anna Lou), ne natvrdo.
 
 ## 4. Podstránky
 

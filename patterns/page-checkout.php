@@ -1,26 +1,26 @@
 <?php
 /**
  * Title: Obsah stránky Pokladna
- * Slug: annalou/page-checkout
- * Categories: annalou
+ * Slug: vvoleman-theme/page-checkout
+ * Categories: vvoleman-theme
  * Inserter: no
  * Description: Blok pokladny podle návrhu: e-mail a jméno, platba převodem, poznámka, souhlas s podmínkami a souhrn.
  *
- * @package AnnaLou
+ * @package Vvoleman\Theme
  */
 
 declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-$annalou_terms_url   = home_url( '/obchodni-podminky/' );
-$annalou_privacy_url = (string) get_privacy_policy_url();
-$annalou_privacy_url = '' !== $annalou_privacy_url ? $annalou_privacy_url : home_url( '/ochrana-osobnich-udaju/' );
-$annalou_terms_text  = sprintf(
+$vvoleman_theme_terms_url   = home_url( '/obchodni-podminky/' );
+$vvoleman_theme_privacy_url = (string) get_privacy_policy_url();
+$vvoleman_theme_privacy_url = '' !== $vvoleman_theme_privacy_url ? $vvoleman_theme_privacy_url : home_url( '/ochrana-osobnich-udaju/' );
+$vvoleman_theme_terms_text  = sprintf(
 	/* translators: 1: odkaz na obchodní podmínky, 2: odkaz na zásady ochrany osobních údajů. */
-	__( 'Souhlasím s <a href="%1$s">obchodními podmínkami</a> a beru na vědomí <a href="%2$s">zpracování osobních údajů</a>.', 'annalou' ),
-	esc_url( $annalou_terms_url ),
-	esc_url( $annalou_privacy_url )
+	__( 'Souhlasím s <a href="%1$s">obchodními podmínkami</a> a beru na vědomí <a href="%2$s">zpracování osobních údajů</a>.', 'vvoleman-masaze' ),
+	esc_url( $vvoleman_theme_terms_url ),
+	esc_url( $vvoleman_theme_privacy_url )
 );
 
 /**
@@ -28,38 +28,38 @@ $annalou_terms_text  = sprintf(
  *
  * @param array<string, mixed> $attributes Atributy.
  */
-$annalou_attrs = static fn ( array $attributes ): string => (string) wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
-$annalou_json  = array_map(
-	$annalou_attrs,
+$vvoleman_theme_attrs = static fn ( array $attributes ): string => (string) wp_json_encode( $attributes, JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_QUOT | JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES );
+$vvoleman_theme_json  = array_map(
+	$vvoleman_theme_attrs,
 	array(
 		'contact' => array(
-			'title'       => __( 'Kam pošleme poukaz', 'annalou' ),
-			'description' => __( 'Sem přijdou platební údaje a pak PDF poukaz.', 'annalou' ),
+			'title'       => __( 'Kam pošleme poukaz', 'vvoleman-masaze' ),
+			'description' => __( 'Sem přijdou platební údaje a pak PDF poukaz.', 'vvoleman-masaze' ),
 		),
 		'billing' => array(
-			'title'       => __( 'Vaše údaje', 'annalou' ),
+			'title'       => __( 'Vaše údaje', 'vvoleman-masaze' ),
 			'description' => '',
 		),
-		'payment' => array( 'title' => __( 'Platba', 'annalou' ) ),
+		'payment' => array( 'title' => __( 'Platba', 'vvoleman-masaze' ) ),
 		'terms'   => array(
 			'checkbox'      => true,
 			'showSeparator' => false,
-			'text'          => $annalou_terms_text,
+			'text'          => $vvoleman_theme_terms_text,
 		),
 		'actions' => array(
-			'placeOrderButtonLabel' => __( 'Objednat a zaplatit převodem', 'annalou' ),
+			'placeOrderButtonLabel' => __( 'Objednat a zaplatit převodem', 'vvoleman-masaze' ),
 			'priceSeparator'        => '–',
 		),
 	)
 );
 ?>
-<!-- wp:woocommerce/checkout {"showFormStepNumbers":true,"className":"annalou-checkout"} -->
-<div class="wp-block-woocommerce-checkout alignwide wc-block-checkout is-loading annalou-checkout"><!-- wp:woocommerce/checkout-fields-block -->
+<!-- wp:woocommerce/checkout {"showFormStepNumbers":true,"className":"vt-checkout"} -->
+<div class="wp-block-woocommerce-checkout alignwide wc-block-checkout is-loading vt-checkout"><!-- wp:woocommerce/checkout-fields-block -->
 <div class="wp-block-woocommerce-checkout-fields-block"><!-- wp:woocommerce/checkout-express-payment-block -->
 <div class="wp-block-woocommerce-checkout-express-payment-block"></div>
 <!-- /wp:woocommerce/checkout-express-payment-block -->
 
-<!-- wp:woocommerce/checkout-contact-information-block <?php echo $annalou_json['contact']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
+<!-- wp:woocommerce/checkout-contact-information-block <?php echo $vvoleman_theme_json['contact']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
 <div class="wp-block-woocommerce-checkout-contact-information-block"></div>
 <!-- /wp:woocommerce/checkout-contact-information-block -->
 
@@ -75,7 +75,7 @@ $annalou_json  = array_map(
 <div class="wp-block-woocommerce-checkout-shipping-address-block"></div>
 <!-- /wp:woocommerce/checkout-shipping-address-block -->
 
-<!-- wp:woocommerce/checkout-billing-address-block <?php echo $annalou_json['billing']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
+<!-- wp:woocommerce/checkout-billing-address-block <?php echo $vvoleman_theme_json['billing']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
 <div class="wp-block-woocommerce-checkout-billing-address-block"></div>
 <!-- /wp:woocommerce/checkout-billing-address-block -->
 
@@ -83,7 +83,7 @@ $annalou_json  = array_map(
 <div class="wp-block-woocommerce-checkout-shipping-methods-block"></div>
 <!-- /wp:woocommerce/checkout-shipping-methods-block -->
 
-<!-- wp:woocommerce/checkout-payment-block <?php echo $annalou_json['payment']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
+<!-- wp:woocommerce/checkout-payment-block <?php echo $vvoleman_theme_json['payment']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
 <div class="wp-block-woocommerce-checkout-payment-block"></div>
 <!-- /wp:woocommerce/checkout-payment-block -->
 
@@ -95,11 +95,11 @@ $annalou_json  = array_map(
 <div class="wp-block-woocommerce-checkout-order-note-block"></div>
 <!-- /wp:woocommerce/checkout-order-note-block -->
 
-<!-- wp:woocommerce/checkout-terms-block <?php echo $annalou_json['terms']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
+<!-- wp:woocommerce/checkout-terms-block <?php echo $vvoleman_theme_json['terms']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
 <div class="wp-block-woocommerce-checkout-terms-block"></div>
 <!-- /wp:woocommerce/checkout-terms-block -->
 
-<!-- wp:woocommerce/checkout-actions-block <?php echo $annalou_json['actions']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
+<!-- wp:woocommerce/checkout-actions-block <?php echo $vvoleman_theme_json['actions']; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON atributů bloku (wp_json_encode s JSON_HEX_*). ?> -->
 <div class="wp-block-woocommerce-checkout-actions-block"></div>
 <!-- /wp:woocommerce/checkout-actions-block --></div>
 <!-- /wp:woocommerce/checkout-fields-block -->

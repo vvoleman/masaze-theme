@@ -2,12 +2,12 @@
 /**
  * Registrace vlastních bloků šablony (build/blocks/*).
  *
- * @package AnnaLou
+ * @package Vvoleman\Theme
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Theme;
+namespace Vvoleman\Theme;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -33,15 +33,15 @@ add_action(
 	}
 );
 
-// Patička: odkazy na Facebook a Instagram z údajů salonu (plugin annalou-core), jen když jsou vyplněné.
+// Patička: odkazy na Facebook a Instagram z údajů salonu (plugin vt-core), jen když jsou vyplněné.
 add_filter(
 	'render_block_core/navigation',
 	static function ( string $content, array $block ): string {
 		$class = $block['attrs']['className'] ?? '';
-		if ( ! is_string( $class ) || ! str_contains( $class, 'annalou-footer__nav' ) || ! function_exists( 'AnnaLou\\Core\\site_info' ) ) {
+		if ( ! is_string( $class ) || ! str_contains( $class, 'vt-footer__nav' ) || ! function_exists( 'Vvoleman\\Core\\site_info' ) ) {
 			return $content;
 		}
-		$info  = \AnnaLou\Core\site_info();
+		$info  = \Vvoleman\Core\site_info();
 		$items = '';
 		foreach ( array(
 			'facebook_url'  => 'Facebook',

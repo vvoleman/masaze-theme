@@ -6,8 +6,8 @@ version=$(sed -n 's/^Version: *//p' style.css | tr -d '\r')
 npm ci --no-audit --no-fund && npm run build
 mkdir -p dist
 stage=$(mktemp -d)
-mkdir "$stage/annalou"
-rsync -a --exclude-from=.distignore ./ "$stage/annalou/"
-(cd "$stage" && zip -qr "annalou-$version.zip" annalou)
-mv "$stage/annalou-$version.zip" dist/
-echo "dist/annalou-$version.zip"
+mkdir "$stage/vvoleman-masaze"
+rsync -a --exclude-from=.distignore ./ "$stage/vvoleman-masaze/"
+(cd "$stage" && zip -qr "vvoleman-masaze-$version.zip" vvoleman-masaze)
+mv "$stage/vvoleman-masaze-$version.zip" dist/
+echo "dist/vvoleman-masaze-$version.zip"

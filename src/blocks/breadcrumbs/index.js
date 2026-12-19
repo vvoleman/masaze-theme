@@ -5,8 +5,8 @@ import metadata from './block.json';
 
 registerBlockType( metadata.name, {
 	edit: () => (
-		<nav { ...useBlockProps( { className: 'annalou-breadcrumbs' } ) }>
-			{ __( 'Úvod', 'annalou' ) } <span aria-hidden="true">/</span> { __( 'Aktuální stránka', 'annalou' ) }
+		<nav { ...useBlockProps( { className: 'vt-breadcrumbs' } ) }>
+			{ __( 'Úvod', 'vvoleman-masaze' ) } <span aria-hidden="true">/</span> { __( 'Aktuální stránka', 'vvoleman-masaze' ) }
 		</nav>
 	),
 	save: () => null,

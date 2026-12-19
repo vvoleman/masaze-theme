@@ -2,12 +2,12 @@
 /**
  * Styly šablony, styly bloků a drobná nastavení editoru.
  *
- * @package AnnaLou
+ * @package Vvoleman\Theme
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Theme;
+namespace Vvoleman\Theme;
 
 defined( 'ABSPATH' ) || exit;
 
@@ -24,7 +24,7 @@ add_action(
 	'wp_enqueue_scripts',
 	static function (): void {
 		$version = (string) wp_get_theme()->get( 'Version' );
-		wp_enqueue_style( 'annalou', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );
+		wp_enqueue_style( 'vvoleman-masaze', get_theme_file_uri( 'assets/css/theme.css' ), array(), $version );
 	}
 );
 
@@ -35,17 +35,17 @@ add_action(
 			'core/table',
 			array(
 				'name'  => 'pricelist',
-				'label' => __( 'Ceník', 'annalou' ),
+				'label' => __( 'Ceník', 'vvoleman-masaze' ),
 			)
 		);
 		register_block_style(
 			'core/button',
 			array(
 				'name'  => 'inverse',
-				'label' => __( 'Bílé (na barevném pozadí)', 'annalou' ),
+				'label' => __( 'Bílé (na barevném pozadí)', 'vvoleman-masaze' ),
 			)
 		);
-		register_block_pattern_category( 'annalou', array( 'label' => __( 'Anna Lou', 'annalou' ) ) );
+		register_block_pattern_category( 'vvoleman-theme', array( 'label' => __( 'Anna Lou', 'vvoleman-masaze' ) ) );
 	}
 );
 
@@ -54,7 +54,7 @@ add_filter(
 	'render_block_core/post-excerpt',
 	static function ( string $content, array $block ): string {
 		$class = $block['attrs']['className'] ?? '';
-		if ( is_string( $class ) && str_contains( $class, 'annalou-page-header__lead' ) && ! has_excerpt() ) {
+		if ( is_string( $class ) && str_contains( $class, 'vt-page-header__lead' ) && ! has_excerpt() ) {
 			return '';
 		}
 		return $content;
@@ -68,7 +68,7 @@ add_filter(
 	'render_block_core/group',
 	static function ( string $content, array $block ): string {
 		$class = $block['attrs']['className'] ?? '';
-		if ( is_string( $class ) && str_contains( $class, 'annalou-latest' ) && ! str_contains( $content, 'wp-block-post-template' ) ) {
+		if ( is_string( $class ) && str_contains( $class, 'vt-latest' ) && ! str_contains( $content, 'wp-block-post-template' ) ) {
 			return '';
 		}
 		return $content;
@@ -82,25 +82,25 @@ add_filter(
 	'render_block_core/post-featured-image',
 	static function ( string $content, array $block ): string {
 		$class = $block['attrs']['className'] ?? '';
-		if ( '' !== $content || ! is_string( $class ) || ! str_contains( $class, 'annalou-thumb' ) ) {
+		if ( '' !== $content || ! is_string( $class ) || ! str_contains( $class, 'vt-thumb' ) ) {
 			return $content;
 		}
-		return '<div class="annalou-thumb-placeholder" aria-hidden="true"></div>';
+		return '<div class="vt-thumb-placeholder" aria-hidden="true"></div>';
 	},
 	10,
 	2
 );
 
 // Nadpis záhlaví podstránky: poslední slovo tučně („Kurzy **masáže**“), jako v návrhu.
-$annalou_title_accent = static function ( string $content, array $block ): string {
+$vvoleman_theme_title_accent = static function ( string $content, array $block ): string {
 	$class = $block['attrs']['className'] ?? '';
-	if ( ! is_string( $class ) || ! str_contains( $class, 'annalou-title-accent' ) || str_contains( $content, '<strong' ) ) {
+	if ( ! is_string( $class ) || ! str_contains( $class, 'vt-title-accent' ) || str_contains( $content, '<strong' ) ) {
 		return $content;
 	}
 	return (string) preg_replace( '/(\s|>)([^\s<>]+)(<\/(?:a|h[1-6])>)/u', '$1<strong>$2</strong>$3', $content, 1 );
 };
-add_filter( 'render_block_core/post-title', $annalou_title_accent, 10, 2 );
-add_filter( 'render_block_core/query-title', $annalou_title_accent, 10, 2 );
+add_filter( 'render_block_core/post-title', $vvoleman_theme_title_accent, 10, 2 );
+add_filter( 'render_block_core/query-title', $vvoleman_theme_title_accent, 10, 2 );
 
 // Woo do hlavičky sám vkládá ikonu účtu; e-shop je bez zákaznických účtů.
 add_filter(

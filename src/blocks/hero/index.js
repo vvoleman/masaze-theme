@@ -17,26 +17,26 @@ const TEMPLATE = [
 	[
 		'core/group',
 		{
-			className: 'annalou-hero__row',
+			className: 'vt-hero__row',
 			layout: { type: 'flex', flexWrap: 'wrap', justifyContent: 'space-between', verticalAlignment: 'bottom' },
 		},
 		[
 			[
 				'core/group',
-				{ className: 'annalou-hero__text', layout: { type: 'flex', orientation: 'vertical' } },
+				{ className: 'vt-hero__text', layout: { type: 'flex', orientation: 'vertical' } },
 				[
-					[ 'core/heading', { level: 1, placeholder: __( 'Nadpis…', 'annalou' ) } ],
-					[ 'core/paragraph', { placeholder: __( 'Krátký text pod nadpisem…', 'annalou' ) } ],
+					[ 'core/heading', { level: 1, placeholder: __( 'Nadpis…', 'vvoleman-masaze' ) } ],
+					[ 'core/paragraph', { placeholder: __( 'Krátký text pod nadpisem…', 'vvoleman-masaze' ) } ],
 				],
 			],
-			[ 'core/buttons', {}, [ [ 'core/button', { text: __( 'Rezervovat termín', 'annalou' ) } ] ] ],
+			[ 'core/buttons', {}, [ [ 'core/button', { text: __( 'Rezervovat termín', 'vvoleman-masaze' ) } ] ] ],
 		],
 	],
 ];
 
 function Arc() {
 	return (
-		<svg className="annalou-hero__arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+		<svg className="vt-hero__arc" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
 			<path
 				d="M0,96 C180,40 330,14 470,26 C700,46 980,104 1440,70"
 				fill="none"
@@ -54,8 +54,8 @@ registerBlockType( metadata.name, {
 	edit( { attributes, setAttributes } ) {
 		const { mediaId, mediaUrl, focalPoint } = attributes;
 		const onSelect = ( m ) => setAttributes( { mediaId: m.id, mediaUrl: m.url } );
-		const blockProps = useBlockProps( { className: 'annalou-hero alignfull' } );
-		const innerBlocksProps = useInnerBlocksProps( { className: 'annalou-hero__inner' }, { template: TEMPLATE } );
+		const blockProps = useBlockProps( { className: 'vt-hero alignfull' } );
+		const innerBlocksProps = useInnerBlocksProps( { className: 'vt-hero__inner' }, { template: TEMPLATE } );
 
 		return (
 			<section { ...blockProps }>
@@ -66,14 +66,14 @@ registerBlockType( metadata.name, {
 						allowedTypes={ [ 'image' ] }
 						accept="image/*"
 						onSelect={ onSelect }
-						name={ mediaUrl ? __( 'Vyměnit fotku', 'annalou' ) : __( 'Přidat fotku', 'annalou' ) }
+						name={ mediaUrl ? __( 'Vyměnit fotku', 'vvoleman-masaze' ) : __( 'Přidat fotku', 'vvoleman-masaze' ) }
 					/>
 				</BlockControls>
 				{ mediaUrl && (
 					<InspectorControls>
-						<PanelBody title={ __( 'Fotka', 'annalou' ) }>
+						<PanelBody title={ __( 'Fotka', 'vvoleman-masaze' ) }>
 							<FocalPointPicker
-								label={ __( 'Výřez fotky', 'annalou' ) }
+								label={ __( 'Výřez fotky', 'vvoleman-masaze' ) }
 								url={ mediaUrl }
 								value={ focalPoint }
 								onChange={ ( v ) => setAttributes( { focalPoint: v } ) }
@@ -83,23 +83,23 @@ registerBlockType( metadata.name, {
 								isDestructive
 								onClick={ () => setAttributes( { mediaId: undefined, mediaUrl: '' } ) }
 							>
-								{ __( 'Odebrat fotku', 'annalou' ) }
+								{ __( 'Odebrat fotku', 'vvoleman-masaze' ) }
 							</Button>
 						</PanelBody>
 					</InspectorControls>
 				) }
 				{ mediaUrl ? (
 					<img
-						className="annalou-hero__img"
+						className="vt-hero__img"
 						src={ mediaUrl }
 						alt=""
 						style={ { objectPosition: `${ focalPoint.x * 100 }% ${ focalPoint.y * 100 }%` } }
 					/>
 				) : (
-					<div className="annalou-hero__placeholder">
+					<div className="vt-hero__placeholder">
 						<MediaPlaceholder
 							icon="format-image"
-							labels={ { title: __( 'Fotka do pozadí', 'annalou' ) } }
+							labels={ { title: __( 'Fotka do pozadí', 'vvoleman-masaze' ) } }
 							allowedTypes={ [ 'image' ] }
 							accept="image/*"
 							onSelect={ onSelect }

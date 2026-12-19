@@ -24,10 +24,10 @@
 			const group = document.createElement( 'div' );
 
 			if ( label ) {
-				label.id = label.id || `annalou-attr-${ index }`;
+				label.id = label.id || `vt-attr-${ index }`;
 				group.setAttribute( 'aria-labelledby', label.id );
 			}
-			group.className = 'annalou-tiles';
+			group.className = 'vt-tiles';
 			group.setAttribute( 'role', 'radiogroup' );
 
 			Array.from( select.options )
@@ -37,14 +37,14 @@
 						variations.find( ( v ) => v.attributes[ attribute ] === option.value ) ||
 						variations.find( ( v ) => v.attributes[ attribute ] === '' );
 					const tile = document.createElement( 'label' );
-					tile.className = 'annalou-tile';
-					tile.innerHTML = '<input type="radio"><span class="annalou-tile__name"></span><span class="annalou-tile__price"></span>';
+					tile.className = 'vt-tile';
+					tile.innerHTML = '<input type="radio"><span class="vt-tile__name"></span><span class="vt-tile__price"></span>';
 
 					const radio = tile.querySelector( 'input' );
-					radio.name = `annalou-tile-${ attribute }`;
+					radio.name = `vt-tile-${ attribute }`;
 					radio.value = option.value;
-					tile.querySelector( '.annalou-tile__name' ).textContent = option.text;
-					tile.querySelector( '.annalou-tile__price' ).textContent = variation ? format( variation.display_price ) : '';
+					tile.querySelector( '.vt-tile__name' ).textContent = option.text;
+					tile.querySelector( '.vt-tile__price' ).textContent = variation ? format( variation.display_price ) : '';
 					radio.addEventListener( 'change', () => {
 						select.value = option.value;
 						$( select ).trigger( 'change' );
@@ -79,7 +79,7 @@
 			const make = ( text, label, delta ) => {
 				const button = document.createElement( 'button' );
 				button.type = 'button';
-				button.className = 'annalou-qty__btn';
+				button.className = 'vt-qty__btn';
 				button.textContent = text;
 				button.setAttribute( 'aria-label', label );
 				button.addEventListener( 'click', () => {
@@ -91,7 +91,7 @@
 				} );
 				return button;
 			};
-			input.closest( '.quantity' ).classList.add( 'annalou-qty' );
+			input.closest( '.quantity' ).classList.add( 'vt-qty' );
 			input.before( make( '−', config.i18n.less, -1 ) );
 			input.after( make( '+', config.i18n.more, 1 ) );
 		} );
@@ -104,7 +104,7 @@
 			return;
 		}
 		const price = document.createElement( 'span' );
-		price.className = 'annalou-add__price';
+		price.className = 'vt-add__price';
 		button.append( price );
 
 		let unit = 0;
@@ -136,4 +136,4 @@
 			}
 		} );
 	} );
-} )( window.jQuery, window.annalouProductForm );
+} )( window.jQuery, window.vvolemanThemeProductForm );

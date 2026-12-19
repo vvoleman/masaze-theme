@@ -6,7 +6,7 @@
 	const { registerCheckoutFilters } = window.wc.blocksCheckout;
 	const { __ } = window.wp.i18n;
 
-	registerCheckoutFilters( 'annalou', {
-		totalLabel: () => __( 'Celkem', 'annalou' ),
+	registerCheckoutFilters( 'vvoleman-masaze', {
+		totalLabel: () => __( 'Celkem', 'vvoleman-masaze' ),
 	} );
 } )();

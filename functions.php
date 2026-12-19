@@ -2,7 +2,7 @@
 /**
  * Anna Lou theme bootstrap.
  *
- * @package AnnaLou
+ * @package Vvoleman\Theme
  */
 
 declare(strict_types=1);

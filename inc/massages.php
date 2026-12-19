@@ -2,12 +2,12 @@
 /**
  * Pomocník pro patterny s masážemi: masáže jsou produkty WooCommerce v kategorii „Masáže“.
  *
- * @package AnnaLou
+ * @package Vvoleman\Theme
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Theme;
+namespace Vvoleman\Theme;
 
 defined( 'ABSPATH' ) || exit;
 

@@ -26,7 +26,7 @@ Zdroj: Claude Design canvas (schváleno Vojtěchem 2026-12-19). Tady je statick�
 - **Žádná kurzíva nikde.** Žádné „umělecké“ serify, žádné zemité barvy.
 - **Nikde oddělovač „·“** (ani v šabloně, blocích, e-mailech). Návrh ho místy používá; místo něj vždy layout: samostatné položky s mezerou (flex `gap`), řádky, tabulka.
 - Hranaté prvky (bez zaoblení), jen tlačítka mají zaoblení 6 px (jako v návrhu Modernizace), plná tlačítka, vzdušně, málo prvků („přeplácané“ je hlavní výtka).
-- Hero homepage: fotka přes celou šířku, tmavý přechod, text vlevo, spodní hrana jako oblouk z loga (SVG viz blok `annalou/hero`).
+- Hero homepage: fotka přes celou šířku, tmavý přechod, text vlevo, spodní hrana jako oblouk z loga (SVG viz blok `vvoleman-theme/hero`).
 - Záhlaví podstránek: **malé**, gradient tmavá → magenta, **bez fotky**, drobečková navigace, oblouk 60 px.
 - Hlavička: tenký tmavý pruh (adresa, otevírací doba, telefon), pod ním bílá lišta s logem, menu VELKÝMI písmeny, ikona košíku s počtem, tlačítko „Rezervace“ (externí rezervace.masazeusti.cz).
 - Patička: tmavý kontaktní blok se záložkou „Zůstaňte v kontaktu“.

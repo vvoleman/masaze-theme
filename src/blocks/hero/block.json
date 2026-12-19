@@ -1,11 +1,11 @@
 {
 	"$schema": "https://schemas.wp.org/trunk/block.json",
 	"apiVersion": 3,
-	"name": "annalou/hero",
+	"name": "vvoleman-theme/hero",
 	"title": "Hero s obloukem",
 	"category": "theme",
 	"description": "Úvodní fotka přes celou šířku s tmavým přechodem, textem a obloukem z loga.",
-	"textdomain": "annalou",
+	"textdomain": "vvoleman-masaze",
 	"attributes": {
 		"mediaId": {
 			"type": "number"

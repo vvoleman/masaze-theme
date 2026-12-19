@@ -2,12 +2,12 @@
 /**
  * Základní zabezpečení na úrovni šablony (to podstatné řeší server a plugin).
  *
- * @package AnnaLou
+ * @package Vvoleman\Theme
  */
 
 declare(strict_types=1);
 
-namespace AnnaLou\Theme;
+namespace Vvoleman\Theme;
 
 defined( 'ABSPATH' ) || exit;
 

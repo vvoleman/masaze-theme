@@ -38,7 +38,8 @@ h4 b {
 	outline-offset: 2px;
 }
 
-.annalou-tag {
+.vt-tag,
+.vc-contact__label {
 	display: inline-block;
 	color: var(--wp--preset--color--primary);
 	font-family: var(--wp--preset--font-family--heading);
@@ -48,14 +49,14 @@ h4 b {
 	text-transform: uppercase;
 }
 
-.annalou-label {
+.vt-label {
 	color: var(--wp--preset--color--primary);
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 600;
 }
 
 /* Tlačítka: plná a obrysová (core styl Outline i vlastní odkazy v blocích). */
-.annalou-btn {
+.vc-contact__button {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -71,20 +72,20 @@ h4 b {
 	text-decoration: none;
 }
 
-.annalou-btn:hover {
+.vc-contact__button:hover {
 	border-color: var(--wp--preset--color--primary-dark);
 	background: var(--wp--preset--color--primary-dark);
 	color: var(--wp--preset--color--white);
 }
 
-.annalou-btn.is-outline,
+.vc-contact__button.is-outline,
 .wp-block-button.is-style-outline > .wp-block-button__link {
 	border: 2px solid var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--white);
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-btn.is-outline:hover,
+.vc-contact__button.is-outline:hover,
 .wp-block-button.is-style-outline > .wp-block-button__link:hover {
 	background: var(--wp--preset--color--pink-light);
 	color: var(--wp--preset--color--primary-dark);
@@ -92,32 +93,32 @@ h4 b {
 
 /* Hlavička --------------------------------------------------------------- */
 
-.annalou-header {
+.vt-header {
 	border-bottom: 1px solid var(--wp--preset--color--line);
 	background: var(--wp--preset--color--white);
 }
 
-.annalou-header .wp-block-site-logo img {
+.vt-header .wp-block-site-logo img {
 	width: auto;
 	height: 64px;
 }
 
-.annalou-header .wp-block-navigation .wp-block-navigation-item__content {
+.vt-header .wp-block-navigation .wp-block-navigation-item__content {
 	color: var(--wp--preset--color--dark);
 }
 
-.annalou-header .wp-block-navigation .current-menu-item > .wp-block-navigation-item__content,
-.annalou-header .wp-block-navigation .wp-block-navigation-item__content[aria-current="page"] {
+.vt-header .wp-block-navigation .current-menu-item > .wp-block-navigation-item__content,
+.vt-header .wp-block-navigation .wp-block-navigation-item__content[aria-current="page"] {
 	padding-bottom: 4px;
 	box-shadow: inset 0 -2px 0 var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-header .wp-block-navigation .wp-block-navigation-item__content:hover {
+.vt-header .wp-block-navigation .wp-block-navigation-item__content:hover {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-header__book .wp-block-button__link {
+.vt-header__book .wp-block-button__link {
 	padding: 11px 20px;
 	font-size: 13px;
 	letter-spacing: 0.04em;
@@ -125,12 +126,12 @@ h4 b {
 }
 
 /* Mini košík WooCommerce: jen ikona s počtem. */
-.annalou-header .wc-block-mini-cart__button {
+.vt-header .wc-block-mini-cart__button {
 	padding: 4px;
 	color: var(--wp--preset--color--dark);
 }
 
-.annalou-header .wc-block-mini-cart__badge {
+.vt-header .wc-block-mini-cart__badge {
 	border: 0;
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--white);
@@ -139,7 +140,7 @@ h4 b {
 }
 
 @media (max-width: 760px) {
-	.annalou-header .wp-block-site-logo img {
+	.vt-header .wp-block-site-logo img {
 		height: 48px;
 	}
 }
@@ -156,17 +157,17 @@ h4 b {
 	box-shadow: -20px 0 60px rgba(30, 26, 28, 0.2);
 }
 
-.annalou-mini-cart .wc-block-components-drawer__close-wrapper {
+.vt-mini-cart .wc-block-components-drawer__close-wrapper {
 	top: 22px;
 	right: 20px;
 }
 
-.annalou-mini-cart .wp-block-woocommerce-filled-mini-cart-contents-block {
+.vt-mini-cart .wp-block-woocommerce-filled-mini-cart-contents-block {
 	box-sizing: border-box;
 	padding: 28px;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__title {
+.vt-mini-cart .wc-block-mini-cart__title {
 	margin: 0 40px 18px 0;
 	padding: 0;
 	mask-image: none;
@@ -176,15 +177,15 @@ h4 b {
 	font-weight: 300;
 }
 
-.annalou-mini-cart .wp-block-woocommerce-mini-cart-title-items-counter-block {
+.vt-mini-cart .wp-block-woocommerce-mini-cart-title-items-counter-block {
 	font-weight: 700;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__items {
+.vt-mini-cart .wc-block-mini-cart__items {
 	padding: 0;
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-items__row {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-items__row {
 	grid-template-columns: 72px 1fr auto;
 	column-gap: 14px;
 	padding: 0 0 16px;
@@ -192,11 +193,11 @@ h4 b {
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-item__image {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-item__image {
 	padding: 0;
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-item__image img {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-item__image img {
 	width: 72px;
 	height: 52px;
 	border-radius: 6px;
@@ -204,7 +205,7 @@ h4 b {
 	background: var(--wp--preset--color--pink-pale);
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-components-product-name {
+.vt-mini-cart table.wc-block-cart-items .wc-block-components-product-name {
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 15px;
@@ -213,38 +214,38 @@ h4 b {
 	text-decoration: none;
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-components-product-name:hover {
+.vt-mini-cart table.wc-block-cart-items .wc-block-components-product-name:hover {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-item__prices,
-.annalou-mini-cart table.wc-block-cart-items .wc-block-components-quantity-selector {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-item__prices,
+.vt-mini-cart table.wc-block-cart-items .wc-block-components-quantity-selector {
 	display: none;
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-components-product-metadata {
+.vt-mini-cart table.wc-block-cart-items .wc-block-components-product-metadata {
 	margin: 2px 0 0;
 	color: var(--wp--preset--color--muted);
 	font-size: 13px;
 	line-height: 1.5;
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-item__quantity {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-item__quantity {
 	margin-top: 6px;
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-item__remove-link {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-item__remove-link {
 	margin: 0;
 	padding: 0;
 	color: var(--wp--preset--color--muted);
 	font-size: 13px;
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-item__remove-link:hover {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-item__remove-link:hover {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-mini-cart table.wc-block-cart-items .wc-block-cart-item__total {
+.vt-mini-cart table.wc-block-cart-items .wc-block-cart-item__total {
 	padding: 0;
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
@@ -252,16 +253,16 @@ h4 b {
 	font-weight: 700;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer {
+.vt-mini-cart .wc-block-mini-cart__footer {
 	padding: 18px 0 0;
 	border-top: 0;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer::after {
+.vt-mini-cart .wc-block-mini-cart__footer::after {
 	content: none;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer-subtotal {
+.vt-mini-cart .wc-block-mini-cart__footer-subtotal {
 	margin-bottom: 18px;
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
@@ -269,13 +270,13 @@ h4 b {
 	font-weight: 700;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer-actions {
+.vt-mini-cart .wc-block-mini-cart__footer-actions {
 	display: flex;
 	flex-direction: column;
 	gap: 10px;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer-actions .wc-block-components-button {
+.vt-mini-cart .wc-block-mini-cart__footer-actions .wc-block-components-button {
 	box-sizing: border-box;
 	flex: none;
 	width: 100%;
@@ -287,21 +288,21 @@ h4 b {
 	font-weight: 700;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer-actions .wc-block-mini-cart__footer-checkout {
+.vt-mini-cart .wc-block-mini-cart__footer-actions .wc-block-mini-cart__footer-checkout {
 	order: -1;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer-actions .is-style-outline {
+.vt-mini-cart .wc-block-mini-cart__footer-actions .is-style-outline {
 	border: 1px solid var(--wp--preset--color--primary);
 	background: transparent;
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-mini-cart .wc-block-mini-cart__footer-actions .is-style-outline:hover {
+.vt-mini-cart .wc-block-mini-cart__footer-actions .is-style-outline:hover {
 	background: var(--wp--preset--color--pink-light);
 }
 
-.annalou-mini-cart .wp-block-woocommerce-empty-mini-cart-contents-block {
+.vt-mini-cart .wp-block-woocommerce-empty-mini-cart-contents-block {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -310,12 +311,12 @@ h4 b {
 	padding: 28px;
 }
 
-.annalou-mini-cart .wc-block-mini-cart__shopping-button {
+.vt-mini-cart .wc-block-mini-cart__shopping-button {
 	margin: 4px 0 0;
 }
 
 /* Prázdný košík (stránka i mini košík): ikona tašky nad nadpisem. */
-.annalou-cart-empty::before {
+.vt-cart-empty::before {
 	content: "";
 	width: 72px;
 	height: 72px;
@@ -323,18 +324,18 @@ h4 b {
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 7h12l-1 13H7L6 7z'/%3E%3Cpath d='M9 7a3 3 0 0 1 6 0'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-.annalou-cart-empty p {
+.vt-cart-empty p {
 	margin: 0;
 }
 
 /* Záhlaví podstránek: gradient, drobečky, oblouk 60 px ------------------ */
 
-.annalou-page-header {
+.vt-page-header {
 	position: relative;
 	overflow: hidden;
 }
 
-.annalou-page-header::before {
+.vt-page-header::before {
 	content: "";
 	position: absolute;
 	top: -160px;
@@ -346,7 +347,7 @@ h4 b {
 	pointer-events: none;
 }
 
-.annalou-page-header::after {
+.vt-page-header::after {
 	content: "";
 	position: absolute;
 	right: 0;
@@ -357,40 +358,40 @@ h4 b {
 	pointer-events: none;
 }
 
-.annalou-page-header > * {
+.vt-page-header > * {
 	position: relative;
 	z-index: 1;
 }
 
-.annalou-page-header .annalou-breadcrumbs {
+.vt-page-header .vt-breadcrumbs {
 	color: rgba(255, 255, 255, 0.75);
 	font-size: 13px;
 }
 
-.annalou-page-header .annalou-breadcrumbs a {
+.vt-page-header .vt-breadcrumbs a {
 	color: inherit;
 	text-decoration: none;
 }
 
-.annalou-page-header .annalou-breadcrumbs a:hover {
+.vt-page-header .vt-breadcrumbs a:hover {
 	color: var(--wp--preset--color--white);
 }
 
-.annalou-breadcrumbs__sep {
+.vt-breadcrumbs__sep {
 	opacity: 0.5;
 }
 
-.annalou-page-header :where(h1) {
+.vt-page-header :where(h1) {
 	color: var(--wp--preset--color--white);
 	font-size: 40px;
 	line-height: 48px;
 }
 
-.annalou-page-header .annalou-page-header__lead {
+.vt-page-header .vt-page-header__lead {
 	margin-top: 0;
 }
 
-.annalou-page-header .wp-block-post-excerpt__excerpt {
+.vt-page-header .wp-block-post-excerpt__excerpt {
 	max-width: 640px;
 	margin: 0;
 	color: rgba(255, 255, 255, 0.8);
@@ -398,32 +399,32 @@ h4 b {
 }
 
 /* Odstavce v záhlaví zarovnané vlevo s nadpisem, ne na střed (constrained layout). */
-.annalou-page-header > p.annalou-page-header__lead,
-.annalou-page-header > p.annalou-tag {
+.vt-page-header > p.vt-page-header__lead,
+.vt-page-header > p.vt-tag {
 	max-width: 640px;
 	margin-right: auto !important;
 	margin-left: max(0px, (100% - var(--wp--style--global--wide-size)) / 2) !important;
 }
 
-.annalou-page-header > p.annalou-page-header__lead {
+.vt-page-header > p.vt-page-header__lead {
 	color: rgba(255, 255, 255, 0.8);
 	font-size: 17px;
 }
 
-.annalou-page-header .annalou-tag {
+.vt-page-header .vt-tag {
 	display: block;
 	color: var(--wp--preset--color--pink);
 }
 
 /* Kontaktní blok „Zůstaňte v kontaktu“ --------------------------------- */
 
-.annalou-contact-section {
+.vt-contact-section {
 	position: relative;
 	margin-top: 108px;
 	color: rgba(255, 255, 255, 0.75);
 }
 
-.annalou-contact-section__tab {
+.vt-contact-section__tab {
 	position: absolute;
 	top: -20px;
 	left: max(var(--wp--style--root--padding-left, 32px), calc((100% - var(--wp--style--global--wide-size)) / 2));
@@ -436,31 +437,31 @@ h4 b {
 	line-height: 26px;
 }
 
-.annalou-contact-section :where(h2, h3) {
+.vt-contact-section :where(h2, h3) {
 	margin: 0 0 6px;
 	color: var(--wp--preset--color--white);
 	font-size: 26px;
 }
 
-.annalou-contact-section .annalou-contact__email a {
+.vt-contact-section .vc-contact__email a {
 	color: var(--wp--preset--color--pink);
 }
 
-.annalou-contact-section .annalou-contact__phone a {
+.vt-contact-section .vc-contact__phone a {
 	color: var(--wp--preset--color--white);
 }
 
-.annalou-contact-section .annalou-hours p {
+.vt-contact-section .vc-hours p {
 	margin: 0 0 12px;
 }
 
-.annalou-contact-section .wp-block-image img {
+.vt-contact-section .wp-block-image img {
 	width: 100%;
 	aspect-ratio: 4 / 3;
 	object-fit: cover;
 }
 
-.annalou-placeholder {
+.vt-placeholder {
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -472,17 +473,17 @@ h4 b {
 }
 
 /* Kontakt: plocha na mapu přes celou šířku sloupce, pod ní dvě fotky. */
-.annalou-contact-map {
+.vt-contact-map {
 	aspect-ratio: 4 / 3;
 	border-radius: 8px;
 	background: var(--wp--preset--color--pink-pale);
 }
 
-.annalou-contact-media > .wp-block-columns {
+.vt-contact-media > .wp-block-columns {
 	margin: 16px 0 0;
 }
 
-.annalou-contact-media .wp-block-image {
+.vt-contact-media .wp-block-image {
 	margin: 0;
 }
 
@@ -492,12 +493,12 @@ h4 b {
 	margin-block-start: 0;
 }
 
-.annalou-footer {
+.vt-footer {
 	color: rgba(255, 255, 255, 0.6);
 	font-size: 14px;
 }
 
-.annalou-footer .wp-block-navigation {
+.vt-footer .wp-block-navigation {
 	font-family: var(--wp--preset--font-family--body);
 	font-size: 14px;
 	font-weight: 400;
@@ -505,44 +506,44 @@ h4 b {
 	text-transform: none;
 }
 
-.annalou-footer .wp-block-navigation a.wp-block-navigation-item__content {
+.vt-footer .wp-block-navigation a.wp-block-navigation-item__content {
 	color: var(--wp--preset--color--white);
 	text-decoration: underline;
 }
 
-.annalou-footer .wp-block-navigation-item__content,
-.annalou-header__book .wp-block-button__link {
+.vt-footer .wp-block-navigation-item__content,
+.vt-header__book .wp-block-button__link {
 	white-space: nowrap;
 }
 
 @media (max-width: 600px) {
-	.annalou-header__book .wp-block-button__link {
+	.vt-header__book .wp-block-button__link {
 		padding: 10px 14px;
 		font-size: 12px;
 	}
 }
 
-.annalou-footer__logo img {
+.vt-footer__logo img {
 	width: auto;
 	height: 44px;
 }
 
 /* Obsah stránek ---------------------------------------------------------- */
 
-.annalou-prose > h2 {
+.vt-prose > h2 {
 	margin-top: 40px;
 	margin-bottom: 14px;
 	font-size: 30px;
 	line-height: 38px;
 }
 
-.annalou-prose > p:first-child {
+.vt-prose > p:first-child {
 	color: var(--wp--preset--color--dark);
 	font-size: 20px;
 	line-height: 32px;
 }
 
-.annalou-note {
+.vt-note {
 	box-sizing: border-box;
 	padding: 18px 22px;
 	border-left: 4px solid var(--wp--preset--color--primary);
@@ -557,14 +558,14 @@ h4 b {
 }
 
 /* Kulaté fotky (sekce „Nabízíme vám“, služby, masérky). */
-.annalou-circle img,
-.annalou-circle.wp-block-image img {
+.vt-circle img,
+.vt-circle.wp-block-image img {
 	border-radius: 50%;
 	aspect-ratio: 1;
 	object-fit: cover;
 }
 
-.annalou-circle {
+.vt-circle {
 	border-radius: 50%;
 	background: var(--wp--preset--color--pink-pale);
 	overflow: hidden;
@@ -612,25 +613,25 @@ h4 b {
 	font-size: 14px;
 }
 
-.annalou-card {
+.vt-card {
 	padding: 28px;
 	border: 1px solid var(--wp--preset--color--line);
 	background: var(--wp--preset--color--white);
 }
 
 /* Karta celá jako odkaz (404 „Kam dál“): tmavý titulek, šipka vpravo. */
-.annalou-link-card {
+.vt-link-card {
 	position: relative;
 	padding: 24px;
 	border-radius: 8px;
 	transition: border-color 0.15s;
 }
 
-.annalou-link-card:hover {
+.vt-link-card:hover {
 	border-color: var(--wp--preset--color--primary);
 }
 
-.annalou-link-card__title {
+.vt-link-card__title {
 	display: flex;
 	justify-content: space-between;
 	gap: 12px;
@@ -641,61 +642,61 @@ h4 b {
 	font-weight: 600;
 }
 
-.annalou-link-card__title::after {
+.vt-link-card__title::after {
 	content: "→";
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-link-card__title a {
+.vt-link-card__title a {
 	color: var(--wp--preset--color--dark);
 	text-decoration: none;
 }
 
-.annalou-link-card__title a::before {
+.vt-link-card__title a::before {
 	content: "";
 	position: absolute;
 	inset: 0;
 }
 
-.annalou-link-card__text {
+.vt-link-card__text {
 	margin: 0;
 	font-size: 15px;
 	line-height: 23px;
 }
 
 /* 404: větší nadpis a obrysové tlačítko na tmavém pozadí. */
-.annalou-404-hero h1 {
+.vt-404-hero h1 {
 	max-width: 760px;
 	font-size: clamp(36px, 5vw, 56px);
 	line-height: 1.15;
 }
 
-.annalou-404-hero .annalou-page-header__lead {
+.vt-404-hero .vt-page-header__lead {
 	max-width: 560px;
 	margin-top: 24px;
 }
 
-.annalou-404-hero .is-style-outline .wp-block-button__link {
+.vt-404-hero .is-style-outline .wp-block-button__link {
 	border-color: rgba(255, 255, 255, 0.7);
 	background: transparent;
 	color: var(--wp--preset--color--white);
 }
 
-.annalou-404-hero .is-style-outline .wp-block-button__link:hover {
+.vt-404-hero .is-style-outline .wp-block-button__link:hover {
 	border-color: var(--wp--preset--color--white);
 	background: rgba(255, 255, 255, 0.08);
 }
 
 @media (min-width: 1000px) {
-	.annalou-footer > .wp-block-group {
+	.vt-footer > .wp-block-group {
 		flex-wrap: nowrap;
 	}
 
-	.annalou-footer .wp-block-navigation {
+	.vt-footer .wp-block-navigation {
 		flex: 1 1 auto;
 	}
 
-	.annalou-footer > .wp-block-group > p {
+	.vt-footer > .wp-block-group > p {
 		flex: none;
 	}
 }
@@ -703,147 +704,147 @@ h4 b {
 /* Úvodní stránka -------------------------------------------------------- */
 
 /* Kulaté fotky s pevnou velikostí; prázdný obrázek = bledě růžový kruh. */
-.annalou-circle--180 { width: 180px; height: 180px; }
-.annalou-circle--220 { width: 220px; height: 220px; }
-.annalou-circle--64 { flex: none; width: 64px; height: 64px; }
+.vt-circle--180 { width: 180px; height: 180px; }
+.vt-circle--220 { width: 220px; height: 220px; }
+.vt-circle--64 { flex: none; width: 64px; height: 64px; }
 
-.annalou-circle > .wp-block-image,
-.annalou-circle > .wp-block-image img {
+.vt-circle > .wp-block-image,
+.vt-circle > .wp-block-image img {
 	width: 100%;
 	height: 100%;
 	margin: 0;
 }
 
-.annalou-circle > .wp-block-image img {
+.vt-circle > .wp-block-image img {
 	object-fit: cover;
 }
 
-.annalou-feature {
+.vt-feature {
 	gap: 20px;
 	text-align: center;
 }
 
-.annalou-feature > p {
+.vt-feature > p {
 	margin: 0;
 }
 
-.annalou-feature__title {
+.vt-feature__title {
 	font-size: 20px;
 	line-height: 28px;
 }
 
-.annalou-feature > p:last-child {
+.vt-feature > p:last-child {
 	max-width: 240px;
 }
 
-.annalou-section-head {
+.vt-section-head {
 	align-items: baseline !important;
 	gap: 16px;
 }
 
-.annalou-section-head > h2 {
+.vt-section-head > h2 {
 	margin: 0;
 }
 
-.annalou-more {
+.vt-more {
 	margin: 0;
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 18px;
 }
 
-.annalou-more a {
+.vt-more a {
 	color: var(--wp--preset--color--dark);
 	text-decoration: none;
 }
 
-.annalou-more strong {
+.vt-more strong {
 	color: var(--wp--preset--color--primary);
 	font-weight: 400;
 }
 
-.annalou-more a:hover strong {
+.vt-more a:hover strong {
 	text-decoration: underline;
 }
 
-.annalou-service {
+.vt-service {
 	gap: 16px;
 }
 
-.annalou-service__text {
+.vt-service__text {
 	gap: 2px;
 }
 
-.annalou-service__text > * {
+.vt-service__text > * {
 	margin: 0;
 }
 
-.annalou-service__title {
+.vt-service__title {
 	font-size: 18px;
 	font-weight: 500;
 	letter-spacing: 0;
 	line-height: 26px;
 }
 
-.annalou-service__title a {
+.vt-service__title a {
 	color: var(--wp--preset--color--primary);
 	text-decoration: none;
 }
 
-.annalou-service__title a:hover {
+.vt-service__title a:hover {
 	color: var(--wp--preset--color--primary-dark);
 	text-decoration: underline;
 }
 
-.annalou-service__desc {
+.vt-service__desc {
 	color: var(--wp--preset--color--muted);
 	font-size: 15px;
 	line-height: 23px;
 }
 
-.annalou-service__meta {
+.vt-service__meta {
 	color: var(--wp--preset--color--dark);
 	font-size: 14px;
 	font-weight: 600;
 }
 
-.annalou-team__label {
+.vt-team__label {
 	margin: 0;
 	font-size: 28px;
 	line-height: 34px;
 }
 
-.annalou-person {
+.vt-person {
 	gap: 14px;
 }
 
-.annalou-person > p {
+.vt-person > p {
 	margin: 0;
 }
 
-.annalou-person__name {
+.vt-person__name {
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 20px;
 	font-weight: 600;
 }
 
-.annalou-person__role {
+.vt-person__role {
 	margin-top: -10px !important;
 	color: var(--wp--preset--color--muted);
 	font-size: 14px;
 }
 
-.annalou-gift h2 {
+.vt-gift h2 {
 	margin: 0;
 	font-size: 38px;
 	line-height: 46px;
 }
 
-.annalou-gift__text {
+.vt-gift__text {
 	max-width: 640px;
 }
 
-.annalou-gift__text p {
+.vt-gift__text p {
 	margin: 0;
 	color: rgba(255, 255, 255, 0.9);
 	font-size: 17px;
@@ -859,15 +860,15 @@ h4 b {
 	color: var(--wp--preset--color--primary-dark);
 }
 
-.annalou-latest {
+.vt-latest {
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
 
-.annalou-latest h2 strong {
+.vt-latest h2 strong {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-post-teaser .wp-block-post-title {
+.vt-post-teaser .wp-block-post-title {
 	margin: 0;
 	font-size: 18px;
 	font-weight: 500;
@@ -875,23 +876,23 @@ h4 b {
 	line-height: 26px;
 }
 
-.annalou-post-teaser .wp-block-post-title a {
+.vt-post-teaser .wp-block-post-title a {
 	color: var(--wp--preset--color--primary);
 	text-decoration: none;
 }
 
-.annalou-post-teaser .wp-block-post-title a:hover {
+.vt-post-teaser .wp-block-post-title a:hover {
 	text-decoration: underline;
 }
 
-.annalou-post-teaser .wp-block-post-excerpt__excerpt {
+.vt-post-teaser .wp-block-post-excerpt__excerpt {
 	margin: 0;
 	color: var(--wp--preset--color--muted);
 	font-size: 15px;
 	line-height: 23px;
 }
 
-.annalou-closing__lead {
+.vt-closing__lead {
 	margin: 0;
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
@@ -901,28 +902,28 @@ h4 b {
 	line-height: 1.3;
 }
 
-.annalou-closing__invite {
+.vt-closing__invite {
 	color: var(--wp--preset--color--primary);
 	font-size: 22px;
 }
 
 /* Úvodní stránka nemá záhlaví ani mezeru pod hlavičkou. */
-.home .wp-block-post-content > .annalou-hero:first-child {
+.home .wp-block-post-content > .vt-hero:first-child {
 	margin-top: 0;
 }
 
-.annalou-front > * {
+.vt-front > * {
 	margin-block: 0;
 }
 
 @media (max-width: 600px) {
-	.annalou-circle--180,
-	.annalou-circle--220 {
+	.vt-circle--180,
+	.vt-circle--220 {
 		width: 150px;
 		height: 150px;
 	}
 
-	.annalou-team .wp-block-group.is-layout-grid {
+	.vt-team .wp-block-group.is-layout-grid {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
 	}
@@ -930,9 +931,9 @@ h4 b {
 
 /* Podstránky: seznam masáží, ceník, boční panel --------------------------- */
 
-.annalou-circle--200 { flex: none; width: 200px; height: 200px; }
+.vt-circle--200 { flex: none; width: 200px; height: 200px; }
 
-.annalou-service-row {
+.vt-service-row {
 	display: grid;
 	grid-template-columns: 200px minmax(0, 1fr) minmax(220px, auto);
 	gap: 40px;
@@ -942,15 +943,15 @@ h4 b {
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
 
-.annalou-service-row__text > * {
+.vt-service-row__text > * {
 	margin: 0;
 }
 
-.annalou-service-row__text > p:not([class]) {
+.vt-service-row__text > p:not([class]) {
 	max-width: 560px;
 }
 
-.annalou-service-row__title {
+.vt-service-row__title {
 	color: var(--wp--preset--color--primary);
 	font-size: 24px;
 	font-weight: 600;
@@ -958,56 +959,56 @@ h4 b {
 	line-height: 32px;
 }
 
-.annalou-service-row__actions {
+.vt-service-row__actions {
 	gap: 10px;
 }
 
-.annalou-services-list > .annalou-note {
+.vt-services-list > .vt-note {
 	margin-top: 40px;
 }
 
-.annalou-aside .annalou-card {
+.vt-aside .vt-card {
 	padding: 28px;
 }
 
-.annalou-aside h3 {
+.vt-aside h3 {
 	margin: 0;
 	font-size: 24px;
 }
 
-.annalou-aside p {
+.vt-aside p {
 	margin: 0;
 }
 
-.annalou-card.is-accent {
+.vt-card.is-accent {
 	border: 0;
 }
 
-.annalou-link-strong a {
+.vt-link-strong a {
 	font-weight: 600;
 }
 
 @media (min-width: 782px) {
-	.annalou-aside {
+	.vt-aside {
 		position: sticky;
 		top: 24px;
 	}
 }
 
-.annalou-photo img {
+.vt-photo img {
 	width: 100%;
 	border-radius: 8px;
 	background: var(--wp--preset--color--pink-pale);
 }
 
 @media (max-width: 781px) {
-	.annalou-service-row {
+	.vt-service-row {
 		grid-template-columns: 1fr;
 		gap: 20px;
 		justify-items: start;
 	}
 
-	.annalou-service-row .annalou-circle--200 {
+	.vt-service-row .vt-circle--200 {
 		width: 140px;
 		height: 140px;
 	}
@@ -1029,46 +1030,46 @@ h4 b {
 /* Novinky: karty příspěvků a stránkování ---------------------------------- */
 
 /* Detail příspěvku: odkazy na sousední příspěvky pod linkou. */
-.annalou-post-nav {
+.vt-post-nav {
 	padding-top: 24px;
 	border-top: 1px solid var(--wp--preset--color--line);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 15px;
 }
 
-.annalou-post-nav a {
+.vt-post-nav a {
 	text-decoration: none;
 }
 
-.annalou-post-nav [class*="__arrow"] {
+.vt-post-nav [class*="__arrow"] {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-page-header .wp-block-post-date {
+.vt-page-header .wp-block-post-date {
 	color: rgba(255, 255, 255, 0.8);
 	font-family: var(--wp--preset--font-family--body);
 	font-size: 17px;
 	font-weight: 400;
 }
 
-.annalou-post-nav a:hover {
+.vt-post-nav a:hover {
 	text-decoration: underline;
 }
 
-.annalou-post-nav .post-navigation-link-next {
+.vt-post-nav .post-navigation-link-next {
 	margin-left: auto;
 }
 
-.annalou-post-card {
+.vt-post-card {
 	gap: 12px;
 }
 
-.annalou-post-card > * {
+.vt-post-card > * {
 	margin: 0;
 }
 
-.annalou-thumb img,
-.annalou-thumb-placeholder {
+.vt-thumb img,
+.vt-thumb-placeholder {
 	width: 100%;
 	aspect-ratio: 3 / 2;
 	border-radius: 8px;
@@ -1076,37 +1077,37 @@ h4 b {
 	object-fit: cover;
 }
 
-.annalou-post-card__title {
+.vt-post-card__title {
 	font-size: 22px;
 	font-weight: 600;
 	letter-spacing: 0;
 	line-height: 30px;
 }
 
-.annalou-post-card__title a {
+.vt-post-card__title a {
 	color: var(--wp--preset--color--primary);
 	text-decoration: none;
 }
 
-.annalou-post-card__title a:hover {
+.vt-post-card__title a:hover {
 	text-decoration: underline;
 }
 
-.annalou-post-card__excerpt .wp-block-post-excerpt__excerpt {
+.vt-post-card__excerpt .wp-block-post-excerpt__excerpt {
 	margin: 0;
 	color: var(--wp--preset--color--muted);
 	font-size: 15px;
 	line-height: 24px;
 }
 
-.annalou-pagination {
+.vt-pagination {
 	gap: 8px;
 	margin-top: 56px;
 	font-family: var(--wp--preset--font-family--heading);
 	font-weight: 600;
 }
 
-.annalou-pagination :where(.page-numbers, .wp-block-query-pagination-previous, .wp-block-query-pagination-next) {
+.vt-pagination :where(.page-numbers, .wp-block-query-pagination-previous, .wp-block-query-pagination-next) {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -1120,42 +1121,42 @@ h4 b {
 	text-decoration: none;
 }
 
-.annalou-pagination .page-numbers.current {
+.vt-pagination .page-numbers.current {
 	border-color: var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--white);
 }
 
-.annalou-pagination .wp-block-query-pagination-numbers {
+.vt-pagination .wp-block-query-pagination-numbers {
 	display: flex;
 	gap: 8px;
 }
 
 /* Masáže z obchodu (Product Collection) a ceník z produktů ---------------- */
 
-.annalou-services__grid .wc-block-product-template,
-.annalou-services-list__items .wc-block-product-template {
+.vt-services__grid .wc-block-product-template,
+.vt-services-list__items .wc-block-product-template {
 	margin: 0;
 	padding: 0;
 	list-style: none;
 }
 
-.annalou-services__grid .wc-block-product-template {
+.vt-services__grid .wc-block-product-template {
 	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 	gap: 36px 40px;
 }
 
-.annalou-services__grid .wc-block-product,
-.annalou-services-list__items .wc-block-product {
+.vt-services__grid .wc-block-product,
+.vt-services-list__items .wc-block-product {
 	margin: 0;
 	text-align: left;
 }
 
-.wc-block-components-product-image.annalou-circle {
+.wc-block-components-product-image.vt-circle {
 	margin: 0;
 }
 
-.wc-block-components-product-image.annalou-circle :where(a, img) {
+.wc-block-components-product-image.vt-circle :where(a, img) {
 	display: block;
 	width: 100%;
 	height: 100%;
@@ -1164,30 +1165,30 @@ h4 b {
 }
 
 /* Produkt bez fotky: jen růžový kruh jako v návrhu, ne šedý zástupný obrázek Woo. */
-.annalou-circle img[src*="woocommerce-placeholder"] {
+.vt-circle img[src*="woocommerce-placeholder"] {
 	opacity: 0;
 }
 
-.annalou-service-row__title {
+.vt-service-row__title {
 	margin: 0;
 }
 
-:where(.annalou-service__desc, .annalou-service-row__desc) .wp-block-post-excerpt__excerpt {
+:where(.vt-service__desc, .vt-service-row__desc) .wp-block-post-excerpt__excerpt {
 	margin: 0;
 }
 
-.annalou-service-row__desc {
+.vt-service-row__desc {
 	max-width: 560px;
 }
 
-.annalou-services__extra {
+.vt-services__extra {
 	margin: 0;
 	margin-top: 8px;
 	color: var(--wp--preset--color--muted);
 	font-size: 15px;
 }
 
-.annalou-services__extra strong {
+.vt-services__extra strong {
 	color: var(--wp--preset--color--dark);
 }
 
@@ -1213,66 +1214,67 @@ h4 b {
 	text-align: left;
 }
 
-.annalou-pricelist .annalou-note {
+.vt-pricelist .vt-note {
 	margin-top: 32px;
 }
 
 /* Detail produktu (poukazu) ------------------------------------------------ */
 
-.annalou-product .annalou-breadcrumbs {
+.vt-product .vt-breadcrumbs {
 	color: var(--wp--preset--color--muted);
 	font-size: 13px;
 }
 
-.annalou-product .annalou-breadcrumbs a {
+.vt-product .vt-breadcrumbs a {
 	color: inherit;
 	text-decoration: none;
 }
 
-.annalou-product .annalou-breadcrumbs a:hover {
+.vt-product .vt-breadcrumbs a:hover {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-product__summary {
+.vt-product__summary {
 	display: flex;
 	flex-direction: column;
 	gap: 22px;
 }
 
-.annalou-product__summary > * {
+.vt-product__summary > * {
 	margin: 0 !important;
 }
 
-.annalou-product__title {
+.vt-product__title {
 	font-size: 42px;
 	line-height: 50px;
 }
 
-.annalou-product__lead .wp-block-post-excerpt__excerpt {
+.vt-product__lead .wp-block-post-excerpt__excerpt {
 	margin: 0;
 	font-size: 18px;
 	line-height: 29px;
 }
 
-.annalou-product__note {
+.vt-product__note {
 	color: var(--wp--preset--color--muted);
 	font-size: 15px;
 }
 
-.annalou-section-title {
+.vt-section-title,
+.vc-faq__title {
 	margin: 0;
 	font-size: 32px;
 	line-height: 40px;
 }
 
 /* Formulář: délky, pro koho, množství a tlačítko. */
-.annalou-product form.cart {
+.vt-product form.cart {
 	margin: 0 !important;
 	padding: 0;
 }
 
-.annalou-product form.cart .variations,
-.annalou-product form.cart .variations :where(tbody, tr, th, td) {
+.vt-product form.cart .variations,
+.vt-product form.cart .variations :where(tbody, tr, th, td) {
 	display: block;
 	margin: 0;
 	padding: 0;
@@ -1280,11 +1282,11 @@ h4 b {
 	background: none;
 }
 
-.annalou-product form.cart table.variations {
+.vt-product form.cart table.variations {
 	margin-bottom: 22px;
 }
 
-.annalou-product form.cart .variations tr + tr {
+.vt-product form.cart .variations tr + tr {
 	margin-top: 22px;
 }
 
@@ -1292,11 +1294,11 @@ h4 b {
 	white-space: nowrap;
 }
 
-.annalou-product .variations select[hidden] {
+.vt-product .variations select[hidden] {
 	display: none !important;
 }
 
-.annalou-product form.cart :where(.variations th label, .vvoleman-recipient > label) {
+.vt-product form.cart :where(.variations th label, .vvoleman-recipient > label) {
 	display: block;
 	margin-bottom: 10px;
 	color: var(--wp--preset--color--dark);
@@ -1304,30 +1306,30 @@ h4 b {
 	font-weight: 600;
 }
 
-.annalou-product .reset_variations,
-.annalou-product .woocommerce-variation.single_variation,
-.annalou-product .woocommerce-variation-price,
-.annalou-product .woocommerce-variation-availability {
+.vt-product .reset_variations,
+.vt-product .woocommerce-variation.single_variation,
+.vt-product .woocommerce-variation-price,
+.vt-product .woocommerce-variation-availability {
 	display: none !important;
 }
 
-.annalou-product .single_variation_wrap,
-.annalou-product .woocommerce-variation {
+.vt-product .single_variation_wrap,
+.vt-product .woocommerce-variation {
 	margin: 0;
 }
 
-.annalou-product .single_variation_wrap {
+.vt-product .single_variation_wrap {
 	display: flex;
 	flex-direction: column;
 	gap: 22px;
 }
 
-.annalou-tiles {
+.vt-tiles {
 	display: flex;
 	gap: 12px;
 }
 
-.annalou-tile {
+.vt-tile {
 	position: relative;
 	display: flex;
 	flex: 1;
@@ -1341,36 +1343,36 @@ h4 b {
 	cursor: pointer;
 }
 
-.annalou-tile input {
+.vt-tile input {
 	position: absolute;
 	opacity: 0;
 	pointer-events: none;
 }
 
-.annalou-tile__name {
+.vt-tile__name {
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 16px;
 	font-weight: 600;
 }
 
-.annalou-tile__price {
+.vt-tile__price {
 	color: var(--wp--preset--color--primary);
 	font-size: 14px;
 	font-weight: 600;
 }
 
-.annalou-tile:hover {
+.vt-tile:hover {
 	border-color: var(--wp--preset--color--primary);
 }
 
-.annalou-tile:has(input:checked) {
+.vt-tile:has(input:checked) {
 	padding: 13px 15px;
 	border: 2px solid var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--pink-light);
 }
 
-.annalou-tile:has(input:focus-visible) {
+.vt-tile:has(input:focus-visible) {
 	outline: 2px solid var(--wp--preset--color--dark);
 	outline-offset: 2px;
 }
@@ -1386,7 +1388,7 @@ h4 b {
 	font-weight: 400;
 }
 
-.annalou-product form.cart :where(input[type="text"], select) {
+.vt-product form.cart :where(input[type="text"], select) {
 	box-sizing: border-box;
 	width: 100%;
 	height: 50px;
@@ -1398,24 +1400,24 @@ h4 b {
 	font: inherit;
 }
 
-.annalou-product form.cart input[type="text"]:focus {
+.vt-product form.cart input[type="text"]:focus {
 	border-color: var(--wp--preset--color--primary);
 	outline: 1px solid var(--wp--preset--color--primary);
 }
 
-.annalou-product .woocommerce-variation-add-to-cart,
-.annalou-product form.cart:not(.variations_form) {
+.vt-product .woocommerce-variation-add-to-cart,
+.vt-product form.cart:not(.variations_form) {
 	display: flex;
 	flex-flow: row wrap;
 	gap: 22px 12px;
 	align-items: stretch;
 }
 
-.annalou-product .vvoleman-recipient {
+.vt-product .vvoleman-recipient {
 	flex-basis: 100%;
 }
 
-.annalou-product .quantity {
+.vt-product .quantity {
 	display: flex;
 	height: 50px;
 	align-items: center;
@@ -1423,7 +1425,7 @@ h4 b {
 	border: 1px solid #cfc4c9;
 }
 
-.annalou-product .quantity input.qty {
+.vt-product .quantity input.qty {
 	width: 40px;
 	height: auto;
 	padding: 0;
@@ -1436,13 +1438,13 @@ h4 b {
 	appearance: textfield;
 }
 
-.annalou-product .quantity input.qty::-webkit-inner-spin-button,
-.annalou-product .quantity input.qty::-webkit-outer-spin-button {
+.vt-product .quantity input.qty::-webkit-inner-spin-button,
+.vt-product .quantity input.qty::-webkit-outer-spin-button {
 	margin: 0;
 	-webkit-appearance: none;
 }
 
-.annalou-qty__btn {
+.vt-qty__btn {
 	width: 40px;
 	height: 100%;
 	padding: 0;
@@ -1454,11 +1456,11 @@ h4 b {
 	cursor: pointer;
 }
 
-.annalou-qty__btn:hover {
+.vt-qty__btn:hover {
 	background: var(--wp--preset--color--pink-light);
 }
 
-.annalou-product .single_add_to_cart_button {
+.vt-product .single_add_to_cart_button {
 	display: inline-flex;
 	flex: 1;
 	gap: 12px;
@@ -1467,47 +1469,47 @@ h4 b {
 	margin: 0;
 }
 
-.annalou-add__price:empty {
+.vt-add__price:empty {
 	display: none;
 }
 
-.annalou-add__price {
+.vt-add__price {
 	padding-left: 12px;
 	border-left: 1px solid rgba(255, 255, 255, 0.4);
 }
 
 /* Časté dotazy. */
-.annalou-faq {
+.vc-faq {
 	display: grid;
 	grid-template-columns: 340px minmax(0, 1fr);
 	gap: 56px;
 	align-items: start;
 }
 
-.annalou-faq > * {
+.vc-faq > * {
 	margin: 0 !important;
 }
 
-.annalou-faq__lead {
+.vc-faq__lead {
 	margin: 12px 0 0;
 	color: var(--wp--preset--color--muted);
 }
 
-.annalou-faq__intro .wp-block-buttons {
+.vc-faq__intro .wp-block-buttons {
 	margin-top: 20px;
 }
 
-.annalou-faq__list {
+.vc-faq__list {
 	border-top: 1px solid var(--wp--preset--color--line);
 }
 
-.annalou-faq__list .wp-block-details {
+.vc-faq__list .wp-block-details {
 	margin: 0;
 	padding: 20px 0;
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
 
-.annalou-faq__list summary {
+.vc-faq__list summary {
 	display: flex;
 	justify-content: space-between;
 	gap: 16px;
@@ -1519,50 +1521,50 @@ h4 b {
 	cursor: pointer;
 }
 
-.annalou-faq__list summary::-webkit-details-marker {
+.vc-faq__list summary::-webkit-details-marker {
 	display: none;
 }
 
-.annalou-faq__list summary::after {
+.vc-faq__list summary::after {
 	content: "+";
 	color: var(--wp--preset--color--primary);
 	font-size: 22px;
 	line-height: 22px;
 }
 
-.annalou-faq__list details[open] summary::after {
+.vc-faq__list details[open] summary::after {
 	content: "\2212";
 }
 
-.annalou-faq__list details p {
+.vc-faq__list details p {
 	max-width: 640px;
 	margin: 12px 0 0;
 }
 
 /* Mohlo by se hodit. */
-.annalou-related .wc-block-product-template {
+.vt-related .wc-block-product-template {
 	grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
 	gap: 28px;
 }
 
-.annalou-related .wc-block-product > * {
+.vt-related .wc-block-product > * {
 	margin: 0 0 10px !important;
 }
 
 /* Karta produktu (obchod, související) ------------------------------------ */
 
-.annalou-card-image {
+.vt-card-image {
 	position: relative;
 	overflow: hidden;
 	border-radius: var(--wp--custom--radius-button);
 	background: var(--wp--preset--color--pink-pale);
 }
 
-.annalou-card-image img[src*="woocommerce-placeholder"] {
+.vt-card-image img[src*="woocommerce-placeholder"] {
 	opacity: 0;
 }
 
-.annalou-card-badge {
+.vt-card-badge {
 	position: absolute;
 	z-index: 1;
 	top: 14px;
@@ -1576,8 +1578,8 @@ h4 b {
 	line-height: 20px;
 }
 
-.annalou-card-category,
-.annalou-card-category a {
+.vt-card-category,
+.vt-card-category a {
 	color: var(--wp--preset--color--muted);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 12px;
@@ -1587,40 +1589,40 @@ h4 b {
 	text-transform: uppercase;
 }
 
-.annalou-card-title {
+.vt-card-title {
 	font-size: 20px;
 	font-weight: 600;
 	letter-spacing: 0;
 	line-height: 28px;
 }
 
-.annalou-related .annalou-card-title {
+.vt-related .vt-card-title {
 	font-size: 18px;
 	line-height: 26px;
 }
 
-.annalou-card-title a {
+.vt-card-title a {
 	color: var(--wp--preset--color--dark);
 	text-decoration: none;
 }
 
-.annalou-card-title a:hover {
+.vt-card-title a:hover {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-card-price,
-.annalou-card-price .amount {
+.vt-card-price,
+.vt-card-price .amount {
 	color: var(--wp--preset--color--primary);
 	font-weight: 600;
 	text-align: left;
 }
 
-.wp-block-button.annalou-card-button {
+.wp-block-button.vt-card-button {
 	align-items: flex-start;
 	text-align: left;
 }
 
-.wp-block-button.annalou-card-button > .wp-block-button__link {
+.wp-block-button.vt-card-button > .wp-block-button__link {
 	padding: 10px 26px;
 	border: 2px solid var(--wp--preset--color--primary);
 	background: transparent;
@@ -1629,25 +1631,25 @@ h4 b {
 	text-transform: none;
 }
 
-.wp-block-button.annalou-card-button > .wp-block-button__link:hover,
-.wp-block-button.annalou-card-button > .wp-block-button__link:focus-visible {
+.wp-block-button.vt-card-button > .wp-block-button__link:hover,
+.wp-block-button.vt-card-button > .wp-block-button__link:focus-visible {
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--white);
 }
 
 /* Obchod ------------------------------------------------------------------- */
 
-.annalou-shop__toolbar {
+.vt-shop__toolbar {
 	gap: 16px;
 }
 
-.annalou-chips {
+.vt-chips {
 	display: flex;
 	flex-wrap: wrap;
 	gap: 10px;
 }
 
-.annalou-chip {
+.vt-chip {
 	padding: 9px 16px;
 	border: 1px solid var(--wp--preset--color--line);
 	border-radius: 999px;
@@ -1657,22 +1659,22 @@ h4 b {
 	text-decoration: none;
 }
 
-.annalou-chip:hover {
+.vt-chip:hover {
 	border-color: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-chip[aria-current="page"] {
+.vt-chip[aria-current="page"] {
 	border-color: var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--white);
 }
 
-.annalou-shop__toolbar > .annalou-shop__sorting {
+.vt-shop__toolbar > .vt-shop__sorting {
 	margin-left: auto;
 }
 
-.annalou-shop__sorting select {
+.vt-shop__sorting select {
 	height: 44px;
 	padding: 0 14px;
 	border: 1px solid var(--wp--preset--color--line);
@@ -1682,43 +1684,43 @@ h4 b {
 	font-weight: 600;
 }
 
-.annalou-shop__grid .wc-block-product-template {
+.vt-shop__grid .wc-block-product-template {
 	grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
 	gap: 48px 32px;
 }
 
-.annalou-shop__grid .wc-block-product,
-.annalou-shop__grid .wc-block-product > * {
+.vt-shop__grid .wc-block-product,
+.vt-shop__grid .wc-block-product > * {
 	margin: 0 0 12px !important;
 }
 
-.annalou-shop__grid .wc-block-product > .annalou-card-image {
+.vt-shop__grid .wc-block-product > .vt-card-image {
 	margin-bottom: 14px !important;
 }
 
 @media (max-width: 781px) {
-	.annalou-product__title {
+	.vt-product__title {
 		font-size: 32px;
 		line-height: 40px;
 	}
 
-	.annalou-product .single_add_to_cart_button {
+	.vt-product .single_add_to_cart_button {
 		padding-right: 12px;
 		padding-left: 12px;
 		font-size: 15px;
 		white-space: nowrap;
 	}
 
-	.annalou-qty__btn {
+	.vt-qty__btn {
 		width: 34px;
 	}
 
-	.annalou-faq {
+	.vc-faq {
 		grid-template-columns: 1fr;
 		gap: 24px;
 	}
 
-	.annalou-related .wc-block-product-template {
+	.vt-related .wc-block-product-template {
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 20px;
 	}
@@ -1726,7 +1728,7 @@ h4 b {
 
 /* Košík, pokladna, potvrzení ------------------------------------------------ */
 
-.annalou-steps {
+.vt-steps {
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
@@ -1740,13 +1742,13 @@ h4 b {
 	font-weight: 500;
 }
 
-.annalou-steps__item {
+.vt-steps__item {
 	display: flex;
 	align-items: center;
 	gap: 10px;
 }
 
-.annalou-steps__item + .annalou-steps__item::before {
+.vt-steps__item + .vt-steps__item::before {
 	content: "";
 	width: 48px;
 	height: 1px;
@@ -1754,7 +1756,7 @@ h4 b {
 	background: var(--wp--preset--color--line);
 }
 
-.annalou-steps__number {
+.vt-steps__number {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -1765,42 +1767,42 @@ h4 b {
 	font-size: 13px;
 }
 
-.annalou-steps__item[aria-current="step"] {
+.vt-steps__item[aria-current="step"] {
 	color: var(--wp--preset--color--dark);
 	font-weight: 600;
 }
 
-.annalou-steps__item[aria-current="step"] .annalou-steps__number,
-.annalou-steps__item.is-done .annalou-steps__number {
+.vt-steps__item[aria-current="step"] .vt-steps__number,
+.vt-steps__item.is-done .vt-steps__number {
 	border-color: var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--white);
 }
 
-.annalou-checkout-page__title {
+.vt-checkout-page__title {
 	margin: 36px 0 0;
 	font-size: 44px;
 	line-height: 52px;
 }
 
-.annalou-checkout-page .wc-block-components-sidebar-layout {
+.vt-checkout-page .wc-block-components-sidebar-layout {
 	gap: 56px;
 	margin: 0;
 }
 
-.annalou-checkout-page .wc-block-components-main,
-.annalou-checkout-page .wc-block-components-sidebar {
+.vt-checkout-page .wc-block-components-main,
+.vt-checkout-page .wc-block-components-sidebar {
 	box-sizing: border-box;
 	padding: 0;
 }
 
 /* Položky košíku */
-.annalou-cart table.wc-block-cart-items {
+.vt-cart table.wc-block-cart-items {
 	border-collapse: collapse;
 	border-bottom: 1px solid var(--wp--preset--color--line);
 }
 
-.annalou-cart table.wc-block-cart-items .wc-block-cart-items__header {
+.vt-cart table.wc-block-cart-items .wc-block-cart-items__header {
 	border-bottom: 2px solid var(--wp--preset--color--dark);
 	color: var(--wp--preset--color--muted);
 	font-family: var(--wp--preset--font-family--heading);
@@ -1809,38 +1811,38 @@ h4 b {
 	letter-spacing: 0.08em;
 }
 
-.annalou-cart table.wc-block-cart-items .wc-block-cart-items__header th {
+.vt-cart table.wc-block-cart-items .wc-block-cart-items__header th {
 	padding: 0 0 14px;
 }
 
-.annalou-cart table.wc-block-cart-items .wc-block-cart-items__row {
+.vt-cart table.wc-block-cart-items .wc-block-cart-items__row {
 	border-top: 1px solid var(--wp--preset--color--line);
 }
 
-.annalou-cart table.wc-block-cart-items .wc-block-cart-items__row > td {
+.vt-cart table.wc-block-cart-items .wc-block-cart-items__row > td {
 	padding-top: 28px;
 	padding-bottom: 28px;
 	border: 0;
 }
 
-.annalou-cart .wc-block-cart-item__image img,
-.annalou-checkout-page .wc-block-components-order-summary-item__image img {
+.vt-cart .wc-block-cart-item__image img,
+.vt-checkout-page .wc-block-components-order-summary-item__image img {
 	border-radius: var(--wp--custom--radius-button);
 	background: var(--wp--preset--color--pink-pale);
 }
 
-.annalou-checkout-page img[src*="woocommerce-placeholder"] {
+.vt-checkout-page img[src*="woocommerce-placeholder"] {
 	opacity: 0;
 }
 
-.annalou-checkout-page .wc-block-cart-item__image a,
-.annalou-checkout-page .wc-block-components-order-summary-item__image {
+.vt-checkout-page .wc-block-cart-item__image a,
+.vt-checkout-page .wc-block-components-order-summary-item__image {
 	display: block;
 	border-radius: var(--wp--custom--radius-button);
 	background: var(--wp--preset--color--pink-pale);
 }
 
-.annalou-cart table.wc-block-cart-items .wc-block-components-product-name {
+.vt-cart table.wc-block-cart-items .wc-block-components-product-name {
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 18px;
@@ -1848,12 +1850,12 @@ h4 b {
 	text-decoration: none;
 }
 
-.annalou-cart table.wc-block-cart-items .wc-block-cart-item__prices {
+.vt-cart table.wc-block-cart-items .wc-block-cart-item__prices {
 	display: none;
 }
 
 /* Délka a příjemce vedle sebe bez popisků, bez oddělovače (viz DESIGN.md). */
-.annalou-checkout-page .wc-block-components-product-metadata {
+.vt-checkout-page .wc-block-components-product-metadata {
 	display: flex;
 	flex-direction: row-reverse;
 	flex-wrap: wrap;
@@ -1863,76 +1865,76 @@ h4 b {
 	font-size: 14px;
 }
 
-.annalou-checkout-page .wc-block-components-product-details {
+.vt-checkout-page .wc-block-components-product-details {
 	margin: 0;
 }
 
-.annalou-checkout-page .wc-block-components-product-details__d-lka .wc-block-components-product-details__name {
+.vt-checkout-page .wc-block-components-product-details__d-lka .wc-block-components-product-details__name {
 	display: none;
 }
 
-.annalou-checkout-page .wc-block-components-product-details__pro-koho .wc-block-components-product-details__name {
+.vt-checkout-page .wc-block-components-product-details__pro-koho .wc-block-components-product-details__name {
 	font-weight: 400;
 	text-transform: lowercase;
 }
 
-.annalou-checkout-page .wc-block-components-product-details__pro-koho .wc-block-components-product-details__name::after {
+.vt-checkout-page .wc-block-components-product-details__pro-koho .wc-block-components-product-details__name::after {
 	content: none;
 }
 
-.annalou-cart .wc-block-cart-item__quantity {
+.vt-cart .wc-block-cart-item__quantity {
 	display: flex;
 	align-items: center;
 	gap: 18px;
 }
 
-.annalou-checkout-page .wc-block-components-quantity-selector {
+.vt-checkout-page .wc-block-components-quantity-selector {
 	width: 120px;
 	margin: 0;
 	border: 1px solid var(--wp--preset--color--line);
 	border-radius: var(--wp--custom--radius-button);
 }
 
-.annalou-checkout-page .wc-block-components-quantity-selector::after {
+.vt-checkout-page .wc-block-components-quantity-selector::after {
 	content: none;
 }
 
-.annalou-checkout-page .wc-block-components-quantity-selector__button {
+.vt-checkout-page .wc-block-components-quantity-selector__button {
 	color: var(--wp--preset--color--primary);
 	opacity: 1;
 }
 
-.annalou-cart .wc-block-cart-item__remove-link {
+.vt-cart .wc-block-cart-item__remove-link {
 	color: var(--wp--preset--color--muted) !important;
 	font-size: 14px !important;
 	text-decoration: underline !important;
 }
 
-.annalou-cart table.wc-block-cart-items .wc-block-cart-item__total {
+.vt-cart table.wc-block-cart-items .wc-block-cart-item__total {
 	color: var(--wp--preset--color--dark);
 	font-weight: 600;
 }
 
-.annalou-cart__back {
+.vt-cart__back {
 	margin-top: 28px;
 	font-weight: 600;
 }
 
-.annalou-cart__back a {
+.vt-cart__back a {
 	color: var(--wp--preset--color--primary);
 }
 
 /* Souhrn objednávky */
-.annalou-checkout-page .wc-block-components-sidebar .wp-block-woocommerce-cart-order-summary-block,
-.annalou-checkout-page .wp-block-woocommerce-checkout-order-summary-block {
+.vt-checkout-page .wc-block-components-sidebar .wp-block-woocommerce-cart-order-summary-block,
+.vt-checkout-page .wp-block-woocommerce-checkout-order-summary-block {
 	padding: 28px;
 	border: 1px solid var(--wp--preset--color--pink-pale);
 	border-radius: 8px;
 	background: var(--wp--preset--color--pink-light);
 }
 
-.annalou-checkout-page .wc-block-cart__totals-title,
-.annalou-checkout-page .wc-block-components-checkout-order-summary__title-text {
+.vt-checkout-page .wc-block-cart__totals-title,
+.vt-checkout-page .wc-block-components-checkout-order-summary__title-text {
 	padding: 0 0 8px !important;
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
@@ -1943,68 +1945,68 @@ h4 b {
 	text-transform: none !important;
 }
 
-.annalou-checkout-page .wc-block-components-totals-wrapper {
+.vt-checkout-page .wc-block-components-totals-wrapper {
 	padding: 10px 0;
 	border-color: var(--wp--preset--color--pink-pale);
 }
 
-.annalou-checkout-page .wc-block-components-totals-wrapper:empty {
+.vt-checkout-page .wc-block-components-totals-wrapper:empty {
 	display: none;
 }
 
-.annalou-checkout-page .wc-block-components-totals-coupon .wc-block-components-panel__button {
+.vt-checkout-page .wc-block-components-totals-coupon .wc-block-components-panel__button {
 	color: var(--wp--preset--color--primary);
 	font-weight: 600;
 }
 
-.annalou-checkout-page .wc-block-components-totals-footer-item {
+.vt-checkout-page .wc-block-components-totals-footer-item {
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 22px;
 	font-weight: 700;
 }
 
-.annalou-checkout-page .wc-block-components-totals-footer-item .wc-block-components-totals-item__label {
+.vt-checkout-page .wc-block-components-totals-footer-item .wc-block-components-totals-item__label {
 	font-weight: 600;
 }
 
-.annalou-checkout-page .wc-block-cart__submit {
+.vt-checkout-page .wc-block-cart__submit {
 	margin: 20px 0 0;
 }
 
-.annalou-checkout-page .wc-block-cart__submit-button,
-.annalou-checkout-page .wc-block-components-checkout-place-order-button {
+.vt-checkout-page .wc-block-cart__submit-button,
+.vt-checkout-page .wc-block-components-checkout-place-order-button {
 	width: 100%;
 	min-height: 52px;
 	border-radius: var(--wp--custom--radius-button);
 	font-size: 16px;
 }
 
-.annalou-cart .wc-block-cart__sidebar {
+.vt-cart .wc-block-cart__sidebar {
 	align-self: flex-start;
 }
 
-.annalou-cart-empty h2 {
+.vt-cart-empty h2 {
 	margin: 0;
 }
 
 /* Pokladna */
-.annalou-checkout .wc-block-checkout__form--with-step-numbers .wc-block-components-checkout-step--with-step-number {
+.vt-checkout .wc-block-checkout__form--with-step-numbers .wc-block-components-checkout-step--with-step-number {
 	margin-bottom: 40px;
 	padding-left: 0;
 }
 
-.annalou-checkout .wc-block-components-checkout-step__description::before,
-.annalou-checkout .wc-block-components-checkout-step__content::before {
+.vt-checkout .wc-block-components-checkout-step__description::before,
+.vt-checkout .wc-block-components-checkout-step__content::before {
 	content: none !important;
 	display: none;
 }
 
-.annalou-checkout .wc-block-components-checkout-step__heading {
+.vt-checkout .wc-block-components-checkout-step__heading {
 	margin: 0 0 14px;
 }
 
-.annalou-checkout .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title {
+.vt-checkout .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title {
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
 	font-size: 28px;
@@ -2012,7 +2014,7 @@ h4 b {
 	line-height: 36px;
 }
 
-.annalou-checkout .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title::before {
+.vt-checkout .wc-block-components-checkout-step--with-step-number .wc-block-components-checkout-step__title::before {
 	position: static;
 	width: auto;
 	margin-right: 0.3em;
@@ -2021,135 +2023,135 @@ h4 b {
 	content: counter(checkout-step) ".";
 }
 
-.annalou-checkout .wc-block-components-checkout-step__description {
+.vt-checkout .wc-block-components-checkout-step__description {
 	margin-bottom: 14px;
 	color: var(--wp--preset--color--muted);
 	font-size: 14px;
 }
 
-.annalou-checkout .wc-block-checkout__guest-checkout-notice {
+.vt-checkout .wc-block-checkout__guest-checkout-notice {
 	display: none;
 }
 
-.annalou-checkout .wc-block-components-text-input input,
-.annalou-checkout .wc-blocks-components-select__select,
-.annalou-checkout .wc-block-components-textarea {
+.vt-checkout .wc-block-components-text-input input,
+.vt-checkout .wc-blocks-components-select__select,
+.vt-checkout .wc-block-components-textarea {
 	border: 1px solid var(--wp--preset--color--line) !important;
 	border-radius: var(--wp--custom--radius-button) !important;
 }
 
-.annalou-checkout .wc-block-components-text-input.is-active input,
-.annalou-checkout .wc-block-components-text-input input:focus,
-.annalou-checkout .wc-blocks-components-select__select:focus {
+.vt-checkout .wc-block-components-text-input.is-active input,
+.vt-checkout .wc-block-components-text-input input:focus,
+.vt-checkout .wc-blocks-components-select__select:focus {
 	border-color: var(--wp--preset--color--primary) !important;
 	box-shadow: 0 0 0 1px var(--wp--preset--color--primary);
 }
 
-.annalou-checkout .wc-block-components-radio-control--highlight-checked {
+.vt-checkout .wc-block-components-radio-control--highlight-checked {
 	border: 2px solid var(--wp--preset--color--primary);
 	border-radius: 8px;
 	background: var(--wp--preset--color--pink-light);
 }
 
-.annalou-checkout .wc-block-components-radio-control--highlight-checked::after,
-.annalou-checkout .wc-block-components-radio-control-accordion-option--checked-option-highlighted {
+.vt-checkout .wc-block-components-radio-control--highlight-checked::after,
+.vt-checkout .wc-block-components-radio-control-accordion-option--checked-option-highlighted {
 	box-shadow: none !important;
 }
 
-.annalou-checkout .wc-block-components-payment-method-label {
+.vt-checkout .wc-block-components-payment-method-label {
 	color: var(--wp--preset--color--dark);
 	font-weight: 600;
 }
 
-.annalou-checkout .wc-block-components-radio-control__input:checked {
+.vt-checkout .wc-block-components-radio-control__input:checked {
 	border-color: var(--wp--preset--color--primary);
 }
 
-.annalou-checkout .wc-block-components-radio-control__input:checked::before {
+.vt-checkout .wc-block-components-radio-control__input:checked::before {
 	background: var(--wp--preset--color--primary);
 }
 
-.annalou-checkout .wc-block-components-checkbox__input:checked {
+.vt-checkout .wc-block-components-checkbox__input:checked {
 	border-color: var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--primary);
 }
 
-.annalou-checkout .wc-block-components-checkbox__mark {
+.vt-checkout .wc-block-components-checkbox__mark {
 	fill: var(--wp--preset--color--white);
 }
 
-.annalou-checkout .wc-block-checkout__terms {
+.vt-checkout .wc-block-checkout__terms {
 	margin: 24px 0;
 	padding: 0;
 	border: 0;
 }
 
-.annalou-checkout .wc-block-checkout__terms a,
-.annalou-checkout .wc-block-checkout__add-note a {
+.vt-checkout .wc-block-checkout__terms a,
+.vt-checkout .wc-block-checkout__add-note a {
 	color: var(--wp--preset--color--primary);
 }
 
-.annalou-checkout .wc-block-checkout__actions_row {
+.vt-checkout .wc-block-checkout__actions_row {
 	display: block;
 }
 
-.annalou-checkout .wp-block-woocommerce-checkout-order-summary-block {
+.vt-checkout .wp-block-woocommerce-checkout-order-summary-block {
 	padding: 12px;
 }
 
-.annalou-checkout .wc-block-components-checkout-order-summary__title-text {
+.vt-checkout .wc-block-components-checkout-order-summary__title-text {
 	font-size: 24px !important;
 }
 
-.annalou-checkout .wc-block-components-order-summary-item__quantity {
+.vt-checkout .wc-block-components-order-summary-item__quantity {
 	border-color: var(--wp--preset--color--primary);
 	background: var(--wp--preset--color--primary);
 	color: var(--wp--preset--color--white);
 	box-shadow: none;
 }
 
-.annalou-checkout .wc-block-components-order-summary-item__description .wc-block-components-product-name {
+.vt-checkout .wc-block-components-order-summary-item__description .wc-block-components-product-name {
 	color: var(--wp--preset--color--dark);
 	font-weight: 600;
 }
 
-.annalou-checkout .wc-block-components-order-summary-item__individual-prices {
+.vt-checkout .wc-block-components-order-summary-item__individual-prices {
 	display: none;
 }
 
 /* Potvrzení objednávky */
-.annalou-thanks__summary {
+.vt-thanks__summary {
 	padding: 28px;
 	border: 1px solid var(--wp--preset--color--pink-pale);
 	border-radius: 8px;
 	background: var(--wp--preset--color--pink-light);
 }
 
-.annalou-thanks__summary-title {
+.vt-thanks__summary-title {
 	margin: 0;
 	font-size: 26px;
 	font-weight: 300;
 	line-height: 34px;
 }
 
-.annalou-thanks__summary .wc-block-order-confirmation-totals {
+.vt-thanks__summary .wc-block-order-confirmation-totals {
 	margin: 0;
 	padding: 0;
 	border: 0;
 }
 
-.annalou-thanks__summary table {
+.vt-thanks__summary table {
 	width: 100%;
 	margin: 0;
 	border: 0;
 	border-collapse: collapse;
 }
 
-.annalou-thanks__summary thead {
+.vt-thanks__summary thead {
 	display: none;
 }
 
-.annalou-thanks__summary :where(th, td) {
+.vt-thanks__summary :where(th, td) {
 	padding: 12px 0;
 	border: 0;
 	border-bottom: 1px solid var(--wp--preset--color--pink-pale);
@@ -2158,18 +2160,18 @@ h4 b {
 	vertical-align: top;
 }
 
-.annalou-thanks__summary td:last-child {
+.vt-thanks__summary td:last-child {
 	font-weight: 600;
 	text-align: right;
 	white-space: nowrap;
 }
 
-.annalou-thanks__summary td a {
+.vt-thanks__summary td a {
 	color: var(--wp--preset--color--dark);
 	text-decoration: none;
 }
 
-.annalou-thanks__summary .wc-item-meta {
+.vt-thanks__summary .wc-item-meta {
 	margin: 4px 0 0;
 	padding: 0;
 	color: var(--wp--preset--color--muted);
@@ -2177,12 +2179,12 @@ h4 b {
 	list-style: none;
 }
 
-.annalou-thanks__summary .wc-item-meta :where(strong, p) {
+.vt-thanks__summary .wc-item-meta :where(strong, p) {
 	display: inline;
 	font-weight: 400;
 }
 
-.annalou-thanks__summary tfoot tr:last-child :where(th, td) {
+.vt-thanks__summary tfoot tr:last-child :where(th, td) {
 	border-bottom: 0;
 	color: var(--wp--preset--color--dark);
 	font-family: var(--wp--preset--font-family--heading);
@@ -2191,30 +2193,30 @@ h4 b {
 }
 
 @media (max-width: 781px) {
-	.annalou-checkout-page__title {
+	.vt-checkout-page__title {
 		font-size: 34px;
 		line-height: 42px;
 	}
 
-	.annalou-thanks__summary tfoot tr:last-child :where(th, td) {
+	.vt-thanks__summary tfoot tr:last-child :where(th, td) {
 		font-size: 18px;
 	}
 
-	.annalou-steps {
+	.vt-steps {
 		gap: 8px;
 		font-size: 13px;
 	}
 
-	.annalou-steps__item {
+	.vt-steps__item {
 		gap: 6px;
 	}
 
-	.annalou-steps__item + .annalou-steps__item::before {
+	.vt-steps__item + .vt-steps__item::before {
 		width: 10px;
 		margin-right: 2px;
 	}
 
-	.annalou-steps__number {
+	.vt-steps__number {
 		width: 24px;
 		height: 24px;
 	}

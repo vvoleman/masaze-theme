@@ -1,31 +1,31 @@
 <?php
 /**
  * Title: Kroky nákupu
- * Slug: annalou/checkout-steps
- * Categories: annalou
+ * Slug: vvoleman-theme/checkout-steps
+ * Categories: vvoleman-theme
  * Inserter: no
  * Description: Košík → Údaje a platba → Hotovo; aktuální krok podle stránky. Používají šablony košíku, pokladny a potvrzení.
  *
- * @package AnnaLou
+ * @package Vvoleman\Theme
  */
 
 declare(strict_types=1);
 
 defined( 'ABSPATH' ) || exit;
 
-$annalou_step = 1;
+$vvoleman_theme_step = 1;
 if ( function_exists( 'is_order_received_page' ) && is_order_received_page() ) {
-	$annalou_step = 3;
+	$vvoleman_theme_step = 3;
 } elseif ( function_exists( 'is_checkout' ) && is_checkout() ) {
-	$annalou_step = 2;
+	$vvoleman_theme_step = 2;
 }
-$annalou_steps = array( __( 'Košík', 'annalou' ), __( 'Údaje a platba', 'annalou' ), __( 'Hotovo', 'annalou' ) );
+$vvoleman_theme_steps = array( __( 'Košík', 'vvoleman-masaze' ), __( 'Údaje a platba', 'vvoleman-masaze' ), __( 'Hotovo', 'vvoleman-masaze' ) );
 ?>
 <!-- wp:html -->
-<ol class="annalou-steps" aria-label="<?php esc_attr_e( 'Kroky objednávky', 'annalou' ); ?>">
-<?php foreach ( $annalou_steps as $annalou_index => $annalou_label ) : ?>
-	<?php $annalou_number = $annalou_index + 1; ?>
-	<li class="annalou-steps__item<?php echo $annalou_number < $annalou_step ? ' is-done' : ''; ?>"<?php echo $annalou_number === $annalou_step ? ' aria-current="step"' : ''; ?>><span class="annalou-steps__number" aria-hidden="true"><?php echo esc_html( (string) $annalou_number ); ?></span><?php echo esc_html( $annalou_label ); ?></li>
+<ol class="vt-steps" aria-label="<?php esc_attr_e( 'Kroky objednávky', 'vvoleman-masaze' ); ?>">
+<?php foreach ( $vvoleman_theme_steps as $vvoleman_theme_index => $vvoleman_theme_label ) : ?>
+	<?php $vvoleman_theme_number = $vvoleman_theme_index + 1; ?>
+	<li class="vt-steps__item<?php echo $vvoleman_theme_number < $vvoleman_theme_step ? ' is-done' : ''; ?>"<?php echo $vvoleman_theme_number === $vvoleman_theme_step ? ' aria-current="step"' : ''; ?>><span class="vt-steps__number" aria-hidden="true"><?php echo esc_html( (string) $vvoleman_theme_number ); ?></span><?php echo esc_html( $vvoleman_theme_label ); ?></li>
 <?php endforeach; ?>
 </ol>
 <!-- /wp:html -->
