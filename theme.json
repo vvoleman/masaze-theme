@@ -133,7 +133,8 @@
 		{ "name": "header", "title": "Hlavička", "area": "header" },
 		{ "name": "footer", "title": "Patička", "area": "footer" },
 		{ "name": "contact", "title": "Zůstaňte v kontaktu", "area": "uncategorized" },
-		{ "name": "page-header", "title": "Záhlaví podstránky", "area": "uncategorized" }
+		{ "name": "page-header", "title": "Záhlaví podstránky", "area": "uncategorized" },
+		{ "name": "mini-cart", "title": "Mini košík", "area": "mini-cart" }
 	],
 	"customTemplates": [
 		{ "name": "page-wide", "title": "Stránka na šířku (bez úzkého sloupce)", "postTypes": [ "page" ] },

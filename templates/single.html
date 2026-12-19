@@ -4,19 +4,21 @@
 <main class="wp-block-group" style="margin-top:0"><!-- wp:group {"className":"annalou-page-header","style":{"spacing":{"padding":{"top":"36px","bottom":"76px"},"blockGap":"8px"}},"gradient":"page-header","textColor":"white","layout":{"type":"constrained","contentSize":"1160px"}} -->
 <div class="wp-block-group annalou-page-header has-white-color has-page-header-gradient-background has-text-color has-background" style="padding-top:36px;padding-bottom:76px"><!-- wp:annalou/breadcrumbs /-->
 
-<!-- wp:post-title {"level":1,"style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} /-->
+<!-- wp:post-title {"level":1,"className":"annalou-title-accent","style":{"spacing":{"margin":{"top":"0","bottom":"0"}}}} /-->
 
-<!-- wp:post-date {"style":{"color":{"text":"rgba(255,255,255,.8)"}}} /--></div>
+<!-- wp:post-date {"format":"j. F Y","className":"annalou-page-header__lead"} /--></div>
 <!-- /wp:group -->
 
-<!-- wp:post-featured-image {"aspectRatio":"16/9","style":{"spacing":{"margin":{"top":"32px"}}},"layout":{"type":"constrained"}} /-->
+<!-- wp:post-featured-image {"aspectRatio":"16/9","className":"annalou-photo","style":{"spacing":{"margin":{"top":"32px"}}},"layout":{"type":"constrained"}} /-->
 
 <!-- wp:post-content {"className":"annalou-prose","style":{"spacing":{"padding":{"top":"32px"}}},"layout":{"type":"constrained"}} /-->
 
 <!-- wp:group {"style":{"spacing":{"padding":{"top":"40px"}}},"layout":{"type":"constrained"}} -->
-<div class="wp-block-group" style="padding-top:40px"><!-- wp:post-navigation-link {"type":"previous","label":"Starší příspěvek"} /-->
+<div class="wp-block-group" style="padding-top:40px"><!-- wp:group {"className":"annalou-post-nav","layout":{"type":"flex","justifyContent":"space-between"}} -->
+<div class="wp-block-group annalou-post-nav"><!-- wp:post-navigation-link {"type":"previous","showTitle":true,"arrow":"arrow"} /-->
 
-<!-- wp:post-navigation-link {"label":"Novější příspěvek"} /--></div>
+<!-- wp:post-navigation-link {"showTitle":true,"arrow":"arrow"} /--></div>
+<!-- /wp:group --></div>
 <!-- /wp:group --></main>
 <!-- /wp:group -->
 

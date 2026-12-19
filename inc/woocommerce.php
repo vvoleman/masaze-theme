@@ -96,3 +96,26 @@ add_action(
 		wp_enqueue_script( 'annalou-checkout-filters', get_theme_file_uri( 'assets/js/checkout-filters.js' ), array( 'wc-blocks-checkout', 'wp-i18n' ), $version, array( 'in_footer' => true ) );
 	}
 );
+
+// Mini košík: v titulku jen počet „(2)“, v patičce „Celkem“ bez poznámky o dopravě (poukazy se nedoručují).
+add_filter(
+	'gettext_woocommerce',
+	static function ( string $translation, string $text ): string {
+		return '(items: %d)' === $text ? '(%d)' : $translation;
+	},
+	10,
+	2
+);
+
+add_filter(
+	'render_block_woocommerce/mini-cart-footer-block',
+	static function ( string $content ): string {
+		$content = (string) preg_replace(
+			'#(<span class="wc-block-components-totals-item__label">)\s*[^<]*#',
+			'$1' . esc_html__( 'Celkem', 'annalou' ),
+			$content,
+			1
+		);
+		return (string) preg_replace( '#\s*<div class="wc-block-components-totals-item__description">[^<]*</div>#', '', $content, 1 );
+	}
+);

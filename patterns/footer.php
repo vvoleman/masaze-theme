@@ -25,6 +25,7 @@ $annalou_json  = JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG 
 $annalou_nav   = array(
 	'overlayMenu' => 'never',
 	'ariaLabel'   => __( 'Patička', 'annalou' ),
+	'className'   => 'annalou-footer__nav',
 	'layout'      => array(
 		'type'     => 'flex',
 		'flexWrap' => 'wrap',
