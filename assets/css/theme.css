@@ -416,62 +416,6 @@ h4 b {
 	color: var(--wp--preset--color--pink);
 }
 
-/* Kontaktní blok „Zůstaňte v kontaktu“ --------------------------------- */
-
-.vt-contact-section {
-	position: relative;
-	margin-top: 108px;
-	color: rgba(255, 255, 255, 0.75);
-}
-
-.vt-contact-section__tab {
-	position: absolute;
-	top: -20px;
-	left: max(var(--wp--style--root--padding-left, 32px), calc((100% - var(--wp--style--global--wide-size)) / 2));
-	margin: 0 !important;
-	padding: 10px 22px;
-	background: var(--wp--preset--color--primary);
-	color: var(--wp--preset--color--white);
-	font-family: var(--wp--preset--font-family--heading);
-	font-size: 20px;
-	line-height: 26px;
-}
-
-.vt-contact-section :where(h2, h3) {
-	margin: 0 0 6px;
-	color: var(--wp--preset--color--white);
-	font-size: 26px;
-}
-
-.vt-contact-section .vc-contact__email a {
-	color: var(--wp--preset--color--pink);
-}
-
-.vt-contact-section .vc-contact__phone a {
-	color: var(--wp--preset--color--white);
-}
-
-.vt-contact-section .vc-hours p {
-	margin: 0 0 12px;
-}
-
-.vt-contact-section .wp-block-image img {
-	width: 100%;
-	aspect-ratio: 4 / 3;
-	object-fit: cover;
-}
-
-.vt-placeholder {
-	display: flex;
-	align-items: center;
-	justify-content: center;
-	aspect-ratio: 4 / 3;
-	border-radius: 8px;
-	background: #3a3036;
-	color: rgba(255, 255, 255, 0.5);
-	font-size: 14px;
-}
-
 /* Kontakt: plocha na mapu přes celou šířku sloupce, pod ní dvě fotky. */
 .vt-contact-map {
 	aspect-ratio: 4 / 3;
@@ -494,13 +438,91 @@ h4 b {
 }
 
 .vt-footer {
-	color: rgba(255, 255, 255, 0.6);
-	font-size: 14px;
+	margin-top: 108px;
+	color: rgba(255, 255, 255, 0.75);
+}
+
+.vt-footer__main {
+	position: relative;
+}
+
+/* Záložka přesahuje horní hranu patičky; trojúhelník vlevo je její přehnutý okraj jako na původním webu. */
+.vt-footer .vt-footer__tab {
+	position: absolute;
+	top: -20px;
+	left: max(var(--wp--style--root--padding-left, 32px), calc((100% - var(--wp--style--global--wide-size)) / 2));
+	margin: 0 !important;
+	padding: 10px 22px;
+	background: var(--wp--preset--color--primary);
+	color: var(--wp--preset--color--white);
+	font-size: 20px;
+	font-weight: 400;
+	line-height: 26px;
+	letter-spacing: 0;
+}
+
+.vt-footer__tab::before {
+	content: "";
+	position: absolute;
+	top: 0;
+	right: calc(100% - 1px);
+	width: 10px;
+	height: 20px;
+	background: var(--wp--preset--color--primary-dark);
+	clip-path: polygon(100% 0, 100% 100%, 0 100%);
+}
+
+.vt-footer h3 {
+	margin: 0;
+	color: var(--wp--preset--color--white);
+	font-size: 26px;
+}
+
+.vt-footer .vc-contact__email a,
+.vt-footer__map .wp-block-button__link {
+	color: var(--wp--preset--color--pink);
+}
+
+.vt-footer .vc-contact__phone a {
+	color: var(--wp--preset--color--white);
+}
+
+.vt-footer__map .wp-block-button__link,
+.vt-footer__map .wp-block-button__link:hover {
+	padding: 0;
+	background: none;
+	font-family: inherit;
+	font-weight: 400;
+	text-decoration: underline;
+}
+
+.vt-footer .vc-hours table {
+	border-collapse: collapse;
+}
+
+.vt-footer .vc-hours :where(th, td) {
+	padding: 0 0 12px;
+	font-weight: 400;
+	text-align: left;
+	vertical-align: top;
+}
+
+.vt-footer .vc-hours th {
+	padding-right: 24px;
+	white-space: nowrap;
+}
+
+.vt-footer .vc-hours td {
+	color: var(--wp--preset--color--white);
+}
+
+.vt-footer .vc-hours p {
+	margin: 0;
 }
 
 .vt-footer .wp-block-navigation {
 	font-family: var(--wp--preset--font-family--body);
-	font-size: 14px;
+	font-size: 16px;
 	font-weight: 400;
 	letter-spacing: 0;
 	text-transform: none;
@@ -508,10 +530,45 @@ h4 b {
 
 .vt-footer .wp-block-navigation a.wp-block-navigation-item__content {
 	color: var(--wp--preset--color--white);
+}
+
+.vt-footer .wp-block-navigation a.wp-block-navigation-item__content:hover,
+.vt-footer .vc-contact a:hover,
+.vt-footer__map .wp-block-button__link:hover {
+	color: var(--wp--preset--color--pink-pale);
 	text-decoration: underline;
 }
 
-.vt-footer .wp-block-navigation-item__content,
+.vt-footer__nav .wp-block-navigation__container {
+	display: grid;
+	grid-template-columns: repeat(2, auto);
+	gap: 12px 32px;
+}
+
+/* Tablet: tři úzké sloupce, odkazy pod sebou a čas pod dnem. */
+@media (min-width: 782px) and (max-width: 999px) {
+	.vt-footer__nav .wp-block-navigation__container {
+		grid-template-columns: auto;
+	}
+
+	.vt-footer .vc-hours :where(th, td) {
+		display: block;
+	}
+
+	.vt-footer .vc-hours th {
+		padding: 0;
+	}
+}
+
+.vt-footer__bottom {
+	color: rgba(255, 255, 255, 0.6);
+	font-size: 14px;
+}
+
+.vt-footer .vt-footer__legal {
+	font-size: 14px;
+}
+
 .vt-header__book .wp-block-button__link {
 	white-space: nowrap;
 }
@@ -525,7 +582,7 @@ h4 b {
 
 .vt-footer__logo img {
 	width: auto;
-	height: 44px;
+	height: 76px;
 }
 
 /* Obsah stránek ---------------------------------------------------------- */
@@ -685,20 +742,6 @@ h4 b {
 .vt-404-hero .is-style-outline .wp-block-button__link:hover {
 	border-color: var(--wp--preset--color--white);
 	background: rgba(255, 255, 255, 0.08);
-}
-
-@media (min-width: 1000px) {
-	.vt-footer > .wp-block-group {
-		flex-wrap: nowrap;
-	}
-
-	.vt-footer .wp-block-navigation {
-		flex: 1 1 auto;
-	}
-
-	.vt-footer > .wp-block-group > p {
-		flex: none;
-	}
 }
 
 /* Úvodní stránka -------------------------------------------------------- */

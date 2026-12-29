@@ -29,7 +29,7 @@ Zdroj: Claude Design canvas (schváleno Vojtěchem 2026-12-19). Tady je statick�
 - Hero homepage: fotka přes celou šířku, tmavý přechod, text vlevo, spodní hrana jako oblouk z loga (SVG viz blok `vvoleman-theme/hero`).
 - Záhlaví podstránek: **malé**, gradient tmavá → magenta, **bez fotky**, drobečková navigace, oblouk 60 px.
 - Hlavička: tenký tmavý pruh (adresa, otevírací doba, telefon), pod ním bílá lišta s logem, menu VELKÝMI písmeny, ikona košíku s počtem, tlačítko „Rezervace“ (externí rezervace.masazeusti.cz).
-- Patička: tmavý kontaktní blok se záložkou „Zůstaňte v kontaktu“.
+- Patička: na všech stránkách stejná a vysoká (ne jednořádková), podle původního webu. Tmavý blok se záložkou „Zůstaňte v kontaktu“ (kontakt, otevírací doba, rychlé odkazy), pod ním tmavší pruh s logem a právními odkazy.
 - Masáže (název, krátký popis, ceny podle délky, fotka) se píšou **jen u produktů WooCommerce** v kategorii Masáže. Úvodní stránka (doporučené produkty), stránka Masáže i Ceník je čtou přes Product Collection a bloky z masaze-core; nic se neopisuje ručně.
 - WooCommerce: bez bloku „Jak nákup funguje“, bez seznamů s fajfkami (informace jako FAQ dole na detailu), platba jen převodem.
 - Fotky v návrhu jsou ilustrační (vodoznak); na živém webu budou jiné.
