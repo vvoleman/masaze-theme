@@ -67,7 +67,7 @@ $vvoleman_theme_legal = $vvoleman_theme_nav(
 		'/obchodni-podminky/'      => __( 'Obchodní podmínky', 'vvoleman-masaze' ),
 		'/platba-a-doruceni/'      => __( 'Platba a doručení poukazu', 'vvoleman-masaze' ),
 		'/ochrana-osobnich-udaju/' => __( 'Ochrana osobních údajů', 'vvoleman-masaze' ),
-		'/odstoupeni-od-smlouvy/'  => __( 'Odstoupení od smlouvy', 'vvoleman-masaze' ),
+		'/odstoupeni-od-smlouvy/'  => __( 'Odstoupit od smlouvy', 'vvoleman-masaze' ),
 	)
 );
 $vvoleman_theme_bold  = array( 'strong' => array() );
